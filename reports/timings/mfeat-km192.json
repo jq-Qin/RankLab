@@ -1,0 +1,315 @@
+{
+  "name": "mfeat-km192",
+  "task": "lloyd",
+  "inputs": [
+    {
+      "shape": [
+        1536,
+        649
+      ],
+      "hash": "957188fa56229be20ab0fcdcf7be1e639ed0fe44b89b50d8845ab8a77851a9ed"
+    },
+    {
+      "shape": [
+        192,
+        649
+      ],
+      "hash": "eb5cf9910950457bd870fdb0daece1a63a061c8fb85473ce25da2eaa35da439c"
+    },
+    30
+  ],
+  "direct_pairs": 2359296,
+  "reference": [
+    "6579a644c9258c53ea6049d7c33547d8167a6af62e4a0abf6e2f31e4f34e0d02",
+    "ee3256837d5384c150594f39497c7ca652c8226941b36c801610d1b0ccbdf07f",
+    [
+      [
+        "68c790a1a5d451f8e98c7b11b5b852a273d99614ec4bfdfc29421810bdd8ec75",
+        "4586bd6303769c4226bc557f23321f1a023db94975efdea5620f47d9a5a60075"
+      ],
+      [
+        "000a894b99d009316837cf36931935039fe00b13c2f84c7e6b2e55821635b9da",
+        "133bf521d58da958cef69a86f2424507d889c4818b85eeddcc20d89d2521e2f9"
+      ],
+      [
+        "795bd40508d9f204f79cc024f4de968e88817e7913bbb7f090aaae8d3b8f668a",
+        "d81c500dd36e983563084bca712d8ab3a6f1d5635272c6bb3870ce4f07559887"
+      ],
+      [
+        "981deeb58813f933e8c3f823e2b6d333529fa0c1d8e13f60fac297a3ac19c105",
+        "f99820eaca9bf057d346a7ea29348224d6f36e6d7e8d5051dbf695573c98a07e"
+      ],
+      [
+        "244265e4ac2fd90f462ac6ae5c77ba80ad5b304fbd8b47a3c5a1a809673ea3f5",
+        "34a378d910b76a41589f2a9bd0ee04bd6bff51db90728e218a10f42fca14cfb9"
+      ],
+      [
+        "3e4028a365f4bd9215eeea1443299f67f6041aaa2aacea363fb8b9665ae03d04",
+        "c034b923f14fbe923ec99dbd41460e61d2d604bb4582662202c97cd04dc8eae4"
+      ],
+      [
+        "6579a644c9258c53ea6049d7c33547d8167a6af62e4a0abf6e2f31e4f34e0d02",
+        "ee3256837d5384c150594f39497c7ca652c8226941b36c801610d1b0ccbdf07f"
+      ],
+      [
+        "6579a644c9258c53ea6049d7c33547d8167a6af62e4a0abf6e2f31e4f34e0d02",
+        "ee3256837d5384c150594f39497c7ca652c8226941b36c801610d1b0ccbdf07f"
+      ]
+    ]
+  ],
+  "per_method": {
+    "auto": {
+      "stats": {
+        "pairs": 898752,
+        "direct": 6318,
+        "corrected": 5650,
+        "blocks": 12,
+        "skipped_rows": 0,
+        "rest": [
+          1536,
+          1536,
+          10,
+          3,
+          3,
+          0,
+          1,
+          0
+        ],
+        "gated": 6655,
+        "route": "guard",
+        "width": 1,
+        "state_bytes": 30720,
+        "iterations": 8,
+        "adaptive_resets": 1
+      },
+      "times_ms": [
+        25.726599999999998,
+        23.7608,
+        23.3201,
+        24.5981,
+        23.8084
+      ]
+    },
+    "mixed": {
+      "stats": {
+        "pairs": 2359296,
+        "direct": 66,
+        "corrected": 33,
+        "blocks": 8,
+        "skipped_rows": 0,
+        "rest": [],
+        "gated": 0,
+        "route": "mixed",
+        "width": 0,
+        "state_bytes": 0,
+        "iterations": 8,
+        "adaptive_resets": 0
+      },
+      "times_ms": [
+        46.568799999999996,
+        45.8089,
+        45.4464,
+        50.3478,
+        45.644999999999996
+      ]
+    },
+    "cache": {
+      "stats": {
+        "pairs": 895488,
+        "direct": 66,
+        "corrected": 33,
+        "blocks": 8,
+        "skipped_rows": 0,
+        "rest": [],
+        "gated": 0,
+        "route": "cache",
+        "width": 0,
+        "state_bytes": 1179648,
+        "iterations": 8,
+        "adaptive_resets": 0
+      },
+      "times_ms": [
+        30.337799999999998,
+        28.5354,
+        29.2242,
+        30.491699999999998,
+        29.432199999999998
+      ]
+    },
+    "guard": {
+      "stats": {
+        "pairs": 898752,
+        "direct": 6318,
+        "corrected": 5650,
+        "blocks": 12,
+        "skipped_rows": 0,
+        "rest": [
+          1536,
+          1536,
+          10,
+          3,
+          3,
+          0,
+          1,
+          0
+        ],
+        "gated": 6655,
+        "route": "guard",
+        "width": 1,
+        "state_bytes": 30720,
+        "iterations": 8,
+        "adaptive_resets": 0
+      },
+      "times_ms": [
+        24.5722,
+        23.4895,
+        22.9196,
+        24.392899999999997,
+        21.369
+      ]
+    },
+    "buffer": {
+      "stats": {
+        "pairs": 895488,
+        "direct": 21331,
+        "corrected": 6814,
+        "blocks": 8,
+        "skipped_rows": 0,
+        "rest": [
+          1536,
+          1536,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gated": 5474,
+        "route": "guard",
+        "width": 4,
+        "state_bytes": 86016,
+        "iterations": 8,
+        "adaptive_resets": 0
+      },
+      "times_ms": [
+        26.8738,
+        27.8634,
+        26.9774,
+        28.2537,
+        26.1816
+      ]
+    },
+    "delta": {
+      "stats": {
+        "pairs": 897444,
+        "direct": 5361,
+        "corrected": 5347,
+        "blocks": 12,
+        "skipped_rows": 0,
+        "rest": [
+          1536,
+          1536,
+          10,
+          3,
+          3,
+          0,
+          1,
+          0
+        ],
+        "gated": 6958,
+        "route": "delta",
+        "width": 1,
+        "state_bytes": 30720,
+        "iterations": 8,
+        "adaptive_resets": 0
+      },
+      "times_ms": [
+        25.9133,
+        28.1431,
+        25.2244,
+        26.467399999999998,
+        25.7925
+      ]
+    },
+    "weak": {
+      "stats": {
+        "pairs": 1012360,
+        "direct": 13271,
+        "corrected": 13241,
+        "blocks": 14,
+        "skipped_rows": 0,
+        "rest": [
+          1536,
+          1536,
+          448,
+          266,
+          147,
+          44,
+          33,
+          15
+        ],
+        "gated": 0,
+        "route": "weak",
+        "width": 1,
+        "state_bytes": 30720,
+        "iterations": 8,
+        "adaptive_resets": 0
+      },
+      "times_ms": [
+        30.7899,
+        31.5505,
+        30.752,
+        31.568399999999997,
+        30.246499999999997
+      ]
+    }
+  },
+  "order": [
+    [
+      "delta",
+      "cache",
+      "auto",
+      "mixed",
+      "weak",
+      "guard",
+      "buffer"
+    ],
+    [
+      "cache",
+      "delta",
+      "mixed",
+      "guard",
+      "weak",
+      "buffer",
+      "auto"
+    ],
+    [
+      "buffer",
+      "guard",
+      "mixed",
+      "delta",
+      "auto",
+      "weak",
+      "cache"
+    ],
+    [
+      "cache",
+      "delta",
+      "mixed",
+      "buffer",
+      "guard",
+      "weak",
+      "auto"
+    ],
+    [
+      "guard",
+      "delta",
+      "cache",
+      "buffer",
+      "weak",
+      "auto",
+      "mixed"
+    ]
+  ]
+}

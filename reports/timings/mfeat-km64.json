@@ -1,0 +1,378 @@
+{
+  "name": "mfeat-km64",
+  "task": "lloyd",
+  "inputs": [
+    {
+      "shape": [
+        1536,
+        649
+      ],
+      "hash": "957188fa56229be20ab0fcdcf7be1e639ed0fe44b89b50d8845ab8a77851a9ed"
+    },
+    {
+      "shape": [
+        64,
+        649
+      ],
+      "hash": "f0362539b8cf11d815ca3473aa1385ef2158e90bc835fe13f1b4a1558528d76c"
+    },
+    30
+  ],
+  "direct_pairs": 1474560,
+  "reference": [
+    "967add620050b4ab436b07f7356119bc9b0dcaabada9a25865857dedc8e70f88",
+    "e4dc445eb7da535f3b1c6f669ef85fb2671fe154cc5124cd395ec4e6fc6e3689",
+    [
+      [
+        "cbe08cd18658a97d61d7c2c6a4c8873e3f5e482407356760276cd9bea5a2db17",
+        "304fa4123073257afea1888d67ed3542d490175ae96c9b990e1af79784289bba"
+      ],
+      [
+        "2c45c1f5fd7becbeb12d7f81ce8edd558c9f62bab0bb2e8e90014ba83d17aa77",
+        "867f65dfd10751139396f2ed8cc3cf8e237a1b1e0be0b3da72706ac8ea13d43b"
+      ],
+      [
+        "cbe4c2901c8c78a9dd3230f2a5fc355e34bca4978d10e6921858348a558b20c8",
+        "9f97647fe5de860a8ce1c5bc65c661b284cd6e1eefeb19fc29e4fe89341a7ffc"
+      ],
+      [
+        "2a2ddc281ccc653c5bae8b97c6e9fde21b90070f50f462f72c95375f34b46f31",
+        "d13207d015179f7648f77ed83c6eeed61be358ccb9dac4d9186ca3d31f7db0d2"
+      ],
+      [
+        "9c004b20d928e7bcc96b670145005acb8456d805ba9523c21bb6cdf475a3656c",
+        "79b5f112b89bc463f0570523f95dd33eb13e76f1b1f806b87d8d5d7cb7b8be0c"
+      ],
+      [
+        "eea56008fdd855ed59cc3b91959efe8848134ad66b8ca54ecdf304c5bd951b66",
+        "f57e5b10fd3ced81528b8672d0dc5f36503136fec32376edc8d99d0463fd3d81"
+      ],
+      [
+        "7b8505b9c0500917092cc6228cd9965127224fd77904a60b58b9e1d222299392",
+        "ec5387e634929696108db3fc238ba54b8cdf62e6b51293242670ec75b56abc26"
+      ],
+      [
+        "310f7f300de7874bef8983a2f000d4a7a0018daf4441acf82effd029500cb5ea",
+        "6362a2e1032e93ce9d3e4acf37b93028149f6a21f72726b4acec4630c2d958e6"
+      ],
+      [
+        "c757b0bfb39b1168c76d4b9e71d950c1478ecca513dc0eb1ede82615cb2fe4e3",
+        "b57000e1a4b0a02fd482db47cba745f97449e78c3d66d2ee531aad3db329f17a"
+      ],
+      [
+        "431884d640cde1ed349a39cfe23fcf67d29d771230cfa6ac9f952f9522f2d147",
+        "64081be4954ef1d8413e3712e403d1604ef2160db03adb7ba3b4efeba0f7277a"
+      ],
+      [
+        "7eed99d97940d7660e7224e758312f8bd193062508d09bb5bb604312a22cbc46",
+        "8a83e698608a0a8b0f3014b4058deef4c7d70ccab4be311b23cbac5eed76fb66"
+      ],
+      [
+        "3bb0bcb455460f8ccd9ce4749186f2ee0cc2078467067c0a14b1648be36c74a9",
+        "9e9a76228faee6e051515af4a1e44b106585c607587e489a28ee8f7e15302fb5"
+      ],
+      [
+        "538048fbdc233c134b603979383fcd84be7e40bcc46b938f49ac14d3bb3c5367",
+        "5b30f128736c2cc28cc628ceb8701f7e24cd3c31008177fa42bf76ba711a7176"
+      ],
+      [
+        "967add620050b4ab436b07f7356119bc9b0dcaabada9a25865857dedc8e70f88",
+        "e4dc445eb7da535f3b1c6f669ef85fb2671fe154cc5124cd395ec4e6fc6e3689"
+      ],
+      [
+        "967add620050b4ab436b07f7356119bc9b0dcaabada9a25865857dedc8e70f88",
+        "e4dc445eb7da535f3b1c6f669ef85fb2671fe154cc5124cd395ec4e6fc6e3689"
+      ]
+    ]
+  ],
+  "per_method": {
+    "auto": {
+      "stats": {
+        "pairs": 596544,
+        "direct": 11676,
+        "corrected": 10174,
+        "blocks": 24,
+        "skipped_rows": 0,
+        "rest": [
+          1536,
+          1536,
+          1536,
+          10,
+          6,
+          6,
+          3,
+          3,
+          0,
+          2,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "gated": 12899,
+        "route": "guard",
+        "width": 1,
+        "state_bytes": 30720,
+        "iterations": 15,
+        "adaptive_resets": 2
+      },
+      "times_ms": [
+        36.7949,
+        26.732599999999998,
+        21.6079,
+        25.0204,
+        21.630699999999997
+      ]
+    },
+    "mixed": {
+      "stats": {
+        "pairs": 1474560,
+        "direct": 28,
+        "corrected": 14,
+        "blocks": 15,
+        "skipped_rows": 0,
+        "rest": [],
+        "gated": 0,
+        "route": "mixed",
+        "width": 0,
+        "state_bytes": 0,
+        "iterations": 15,
+        "adaptive_resets": 0
+      },
+      "times_ms": [
+        38.6109,
+        38.5638,
+        36.1993,
+        34.9962,
+        34.690599999999996
+      ]
+    },
+    "cache": {
+      "stats": {
+        "pairs": 605184,
+        "direct": 28,
+        "corrected": 14,
+        "blocks": 15,
+        "skipped_rows": 0,
+        "rest": [],
+        "gated": 0,
+        "route": "cache",
+        "width": 0,
+        "state_bytes": 393216,
+        "iterations": 15,
+        "adaptive_resets": 0
+      },
+      "times_ms": [
+        35.6772,
+        26.3857,
+        25.189799999999998,
+        24.611,
+        26.3465
+      ]
+    },
+    "guard": {
+      "stats": {
+        "pairs": 606400,
+        "direct": 11430,
+        "corrected": 10327,
+        "blocks": 23,
+        "skipped_rows": 0,
+        "rest": [
+          1536,
+          1536,
+          1536,
+          1536,
+          5,
+          6,
+          2,
+          2,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "gated": 12732,
+        "route": "guard",
+        "width": 1,
+        "state_bytes": 30720,
+        "iterations": 15,
+        "adaptive_resets": 0
+      },
+      "times_ms": [
+        30.431199999999997,
+        24.918799999999997,
+        28.674799999999998,
+        23.2452,
+        28.081699999999998
+      ]
+    },
+    "buffer": {
+      "stats": {
+        "pairs": 605184,
+        "direct": 40324,
+        "corrected": 12520,
+        "blocks": 15,
+        "skipped_rows": 0,
+        "rest": [
+          1536,
+          1536,
+          1536,
+          1536,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gated": 10520,
+        "route": "guard",
+        "width": 4,
+        "state_bytes": 86016,
+        "iterations": 15,
+        "adaptive_resets": 0
+      },
+      "times_ms": [
+        34.3578,
+        30.1647,
+        32.0284,
+        28.7379,
+        27.441799999999997
+      ]
+    },
+    "delta": {
+      "stats": {
+        "pairs": 605873,
+        "direct": 9877,
+        "corrected": 9864,
+        "blocks": 23,
+        "skipped_rows": 0,
+        "rest": [
+          1536,
+          1536,
+          1536,
+          1536,
+          5,
+          6,
+          2,
+          2,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "gated": 13195,
+        "route": "delta",
+        "width": 1,
+        "state_bytes": 30720,
+        "iterations": 15,
+        "adaptive_resets": 0
+      },
+      "times_ms": [
+        26.5243,
+        29.7155,
+        28.3677,
+        25.054399999999998,
+        25.845599999999997
+      ]
+    },
+    "weak": {
+      "stats": {
+        "pairs": 664914,
+        "direct": 24819,
+        "corrected": 24786,
+        "blocks": 26,
+        "skipped_rows": 0,
+        "rest": [
+          1536,
+          1536,
+          1536,
+          1536,
+          567,
+          468,
+          266,
+          147,
+          93,
+          34,
+          34,
+          30,
+          35,
+          38,
+          34
+        ],
+        "gated": 0,
+        "route": "weak",
+        "width": 1,
+        "state_bytes": 30720,
+        "iterations": 15,
+        "adaptive_resets": 0
+      },
+      "times_ms": [
+        31.723699999999997,
+        36.8061,
+        31.808999999999997,
+        33.5158,
+        30.6843
+      ]
+    }
+  },
+  "order": [
+    [
+      "delta",
+      "weak",
+      "mixed",
+      "buffer",
+      "cache",
+      "auto",
+      "guard"
+    ],
+    [
+      "delta",
+      "guard",
+      "cache",
+      "buffer",
+      "weak",
+      "auto",
+      "mixed"
+    ],
+    [
+      "guard",
+      "delta",
+      "weak",
+      "auto",
+      "cache",
+      "mixed",
+      "buffer"
+    ],
+    [
+      "weak",
+      "delta",
+      "auto",
+      "cache",
+      "guard",
+      "buffer",
+      "mixed"
+    ],
+    [
+      "mixed",
+      "buffer",
+      "auto",
+      "cache",
+      "guard",
+      "delta",
+      "weak"
+    ]
+  ]
+}

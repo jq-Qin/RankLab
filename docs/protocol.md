@@ -1,0 +1,21 @@
+# Evaluation plan for the adaptive CPU prototype
+
+This plan and the source manifest are saved before the first timing or ranking on the three evaluation archives. This is a local freeze, without an independent timestamp or an external preregistration. The planner was informed by the earlier RankLab experiments and tuned on generated normal vectors. The evaluation archive names, sizes, layouts and feature counts were known. Their timings and winner distributions were not used to set the policy.
+
+## Claims and checks
+
+The primary engineering question is how far automatic routing lags a retrospective per-case choice among the fixed methods in this repository. The diagnostic targets are a geometric mean time ratio at most 1.15 and a 90th percentile at most 1.35, including stress controls. These are our engineering targets, not publication standards. Always report the worst case and the number of losses to full recomputation. Show each family against each fixed policy as well. A successful diagnostic does not imply a win over the best single policy across all workloads.
+
+For each case, calculate all pairs in the fixed binary64 reference order. Verify all warm-up outputs, including intermediate labels and updated centers. In the timed trials check final outputs and counters. Reject mismatches. Use 5 interleaved single-threaded rounds after one warm-up per method. Seed 237471 controls method order. Timing includes dispatch, data validation, detection of changed candidates and allocation, plus the initial pass and all outputs. Input construction and comparison against the reference are outside the timer. Measurements on one machine characterize that machine only. No method gets cached results from a previous timing.
+
+## Workloads
+
+- Three archives from UCI. Use only optdigits.tra from Optical Recognition of Handwritten Digits. For Multiple Features concatenate the six provided feature tables in fac/fou/kar/mor/pix/zer order. Use Gas Sensor Array Drift batches 1 through 10 in order before shuffling. No class labels enter any numerical method. The task measures computation on unlabeled vectors. It does not evaluate predictive performance or drift detection.
+- Permute the rows once with seed 25000 plus the UCI dataset ID. Normalize from reference rows in float64 and store inputs as float32. Reference counts for digits, multiple features and gas are 3072, 1536 and 6144. Candidate bank sizes are 1536, 768 and 2048. Draw initial centers without replacement using seed 40281.
+- Each dataset supplies 13 cases. Two Lloyd workloads use floor(bank size / 12) and bank size / 4 centers, with the same stopping rule and at most 30 updates. Seven fixed-query streams use eight snapshots each. Test k in {1,5,10}, two metrics, sparse, 25%, 60% and burst replacement patterns. Four nested rank tasks return a quantile and row membership for the upper tail, including the cutoff. The two metrics use squared distance or negative dot product. Dot-product inputs use unit-normalized rows.
+- Three generated controls cover unstructured inner products, small matrices and cancellation near duplicate vectors. Include all cases, regardless of timing. The data loader fixes the exact arrays, seeds and order. Raw records include input hashes.
+- The auto planner sees batch shape, k and the first replacement rate for streams, then past repair counts and the size of the current update. It cannot see benchmark timings. Persisted ranking state is limited to 64 MiB. This excludes temporary storage and input snapshots. Static top-k has no planner and is outside this experiment.
+
+## Comparators
+
+Mixed is a full recomputation with numerical verification. Cache retains every float32 dot product and refreshes changed columns. Delta and reserve retain k and up to k+3 exact items using the previous merge algorithm. Weak uses the previous winning score as its threshold. Guard and buffer use the new kernel at k or up to k+3 slots. For quantiles compare to full, pilot witnesses, recycled witnesses, a single follow-up block, and fixed columns. Previous defaults are delta for Lloyd, reserve for streams and witness for quantiles. The retrospective reference is the smallest median of the listed fixed policies within each case. It does not enumerate all possible widths or expert implementations.

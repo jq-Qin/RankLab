@@ -1,0 +1,192 @@
+{
+  "name": "mfeat-q95",
+  "task": "quantile",
+  "inputs": [
+    {
+      "shape": [
+        464,
+        649
+      ],
+      "hash": "069ff6aa81259ea7d3b08d5a9d58052effb29d32c32e1ecc87e84843dc9d025a"
+    },
+    {
+      "shape": [
+        768,
+        649
+      ],
+      "hash": "8c69b8832b1b856d258716061d3058dddfd91b9f301d93a0ba4c350e8e9586ed"
+    },
+    95,
+    1,
+    "l2"
+  ],
+  "direct_pairs": 356352,
+  "reference": [
+    501.6773292859654,
+    "b66d31e66a478eea3345255e537fe9e48d0a7d7bb9d8e662920cd6c3bcfb837a"
+  ],
+  "per_method": {
+    "auto": {
+      "stats": {
+        "pairs": 257664,
+        "direct": 1,
+        "corrected": 1,
+        "blocks": 7,
+        "skipped_rows": 167,
+        "rest": [],
+        "gated": 0,
+        "route": "witness",
+        "pilot_remaining": 0.6831896551724138,
+        "witnesses": 24
+      },
+      "times_ms": [
+        7.375299999999999,
+        7.257899999999999,
+        5.8342,
+        5.614999999999999,
+        7.432799999999999
+      ]
+    },
+    "mixed": {
+      "stats": {
+        "pairs": 356352,
+        "direct": 1,
+        "corrected": 1,
+        "blocks": 1,
+        "skipped_rows": 0,
+        "rest": [],
+        "gated": 0,
+        "route": "mixed"
+      },
+      "times_ms": [
+        5.5116,
+        5.9906999999999995,
+        6.565099999999999,
+        5.7105,
+        5.4883999999999995
+      ]
+    },
+    "witness": {
+      "stats": {
+        "pairs": 257664,
+        "direct": 1,
+        "corrected": 1,
+        "blocks": 7,
+        "skipped_rows": 167,
+        "rest": [],
+        "gated": 0,
+        "route": "witness",
+        "witnesses": 24
+      },
+      "times_ms": [
+        5.799799999999999,
+        7.5641,
+        5.7873,
+        5.687399999999999,
+        5.7366
+      ]
+    },
+    "recycle": {
+      "stats": {
+        "pairs": 187611,
+        "direct": 1,
+        "corrected": 1,
+        "blocks": 7,
+        "skipped_rows": 282,
+        "rest": [],
+        "gated": 0,
+        "route": "recycle",
+        "witnesses": 127
+      },
+      "times_ms": [
+        5.1274,
+        5.567,
+        5.148499999999999,
+        4.7673,
+        5.507499999999999
+      ]
+    },
+    "prefix": {
+      "stats": {
+        "pairs": 289152,
+        "direct": 1,
+        "corrected": 1,
+        "blocks": 4,
+        "skipped_rows": 126,
+        "rest": [],
+        "gated": 0,
+        "route": "prefix",
+        "witnesses": 24
+      },
+      "times_ms": [
+        5.1072,
+        6.4548,
+        6.0747,
+        5.5878,
+        5.4265
+      ]
+    },
+    "static": {
+      "stats": {
+        "pairs": 240000,
+        "direct": 1,
+        "corrected": 1,
+        "blocks": 6,
+        "skipped_rows": 166,
+        "rest": [],
+        "gated": 0,
+        "route": "static",
+        "witnesses": 24
+      },
+      "times_ms": [
+        6.3616,
+        7.401199999999999,
+        5.9638,
+        5.773499999999999,
+        6.2059999999999995
+      ]
+    }
+  },
+  "order": [
+    [
+      "auto",
+      "recycle",
+      "prefix",
+      "witness",
+      "static",
+      "mixed"
+    ],
+    [
+      "recycle",
+      "static",
+      "prefix",
+      "auto",
+      "mixed",
+      "witness"
+    ],
+    [
+      "static",
+      "prefix",
+      "witness",
+      "recycle",
+      "mixed",
+      "auto"
+    ],
+    [
+      "witness",
+      "recycle",
+      "auto",
+      "mixed",
+      "prefix",
+      "static"
+    ],
+    [
+      "auto",
+      "mixed",
+      "prefix",
+      "recycle",
+      "witness",
+      "static"
+    ]
+  ]
+}

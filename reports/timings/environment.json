@@ -1,0 +1,30 @@
+{
+  "python": "3.13.5",
+  "platform": "Windows",
+  "machine": "AMD64",
+  "numpy": "2.4.5",
+  "threads": [
+    {
+      "internal_api": "openblas",
+      "version": "0.3.31.188.0",
+      "num_threads": 1,
+      "architecture": "SkylakeX"
+    }
+  ],
+  "rounds": 5,
+  "seed": 237471,
+  "source": {
+    "src/ranklab/api.py": "e4681ff60476487e5fac2f1cdb37074728f14f2645fefdbb283c076fc3e8082f",
+    "src/ranklab/planner.py": "9b662bf2dd4fd2a8a327fd762342df218bcdf17865f502821d981fbca17927ba",
+    "src/ranklab/kernels.cpp": "f12e22b7bdc5bc8f9ff6bd2948be684fdf0a88d48ba91b855292235be8d9abc7",
+    "src/ranklab/__init__.py": "1b0c99a2f33d6e85f193202524b9567dd0b8a037336692fddc8a4ed121fab42b",
+    "setup.py": "015ea6f8885f3e0ff8e7016ed7f4136a409970bd41c5c7daa731e466e05d9453",
+    "pyproject.toml": "958058d250b3a3c7973718577531f0a4752e55434fc3c615a67206d081e002cf",
+    "tests/test_ranks.py": "7adcf219c736d2d5adca372e70a6722c790a27287553969d17d43e5af4cd5d7e",
+    "benchmarks/workloads.py": "696eb9a9b41ad3588a279b39a9dce0aafaf0233bfb0315290590e6eabc5f77e2",
+    "benchmarks/run.py": "76184a7bf1d43e8c2405cc0c8c394884ef2e1efb6e79697a3c0e810bfdbfd46e",
+    "benchmarks/summarize.py": "4c8112ab97a961a149efb371363f5cfd0a242c7c1b78c68b0e0fffa501c7350a",
+    "docs/protocol.md": "d1f156daf82c7034b65fe6e108b2fa73efaed5ebe00b55e012c9005e054f6603"
+  },
+  "binary": "df76fcf97e1c92f82546daadeafbd8df1f5efd96bc124d110817f9d0586c38d5"
+}

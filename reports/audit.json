@@ -1,0 +1,8 @@
+{
+  "cases": 51,
+  "direct_pairs": 248745473,
+  "sampled_rows": 634,
+  "comparisons": 326,
+  "recorded_timings": 1720,
+  "all_outputs_match": true
+}

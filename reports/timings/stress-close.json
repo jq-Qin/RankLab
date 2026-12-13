@@ -1,0 +1,252 @@
+{
+  "name": "stress-close",
+  "task": "stream",
+  "inputs": [
+    {
+      "shape": [
+        48,
+        48
+      ],
+      "hash": "a4afffd65f1a93d63a1f3902a6302e47f64546fff34ea0873268f91aaa767586"
+    },
+    {
+      "shape": [
+        5,
+        48,
+        48
+      ],
+      "hash": "f3a60e88c680bba024ab1f9fac1795b73c8372816b301b921d703104d7797e79"
+    },
+    3,
+    "l2"
+  ],
+  "direct_pairs": 11520,
+  "reference": "5eaaa92d5c23c3993fa200dc50ce5cb2f67c5367fc38f999aa66eb4df5664b60",
+  "per_method": {
+    "auto": {
+      "stats": {
+        "pairs": 11520,
+        "direct": 11520,
+        "corrected": 240,
+        "blocks": 5,
+        "skipped_rows": 0,
+        "rest": [],
+        "gated": 0,
+        "route": "mixed",
+        "width": 0,
+        "state_bytes": 0,
+        "adaptive_resets": 0
+      },
+      "times_ms": [
+        0.8313999999999999,
+        0.8084,
+        0.8037,
+        0.8545999999999999,
+        0.7496999999999999
+      ]
+    },
+    "mixed": {
+      "stats": {
+        "pairs": 11520,
+        "direct": 11520,
+        "corrected": 240,
+        "blocks": 5,
+        "skipped_rows": 0,
+        "rest": [],
+        "gated": 0,
+        "route": "mixed",
+        "width": 0,
+        "state_bytes": 0,
+        "adaptive_resets": 0
+      },
+      "times_ms": [
+        0.4564,
+        0.5526,
+        0.6839,
+        0.6645,
+        0.63
+      ]
+    },
+    "cache": {
+      "stats": {
+        "pairs": 3456,
+        "direct": 11520,
+        "corrected": 240,
+        "blocks": 5,
+        "skipped_rows": 0,
+        "rest": [],
+        "gated": 0,
+        "route": "cache",
+        "width": 0,
+        "state_bytes": 9216,
+        "adaptive_resets": 0
+      },
+      "times_ms": [
+        0.9103,
+        0.7678999999999999,
+        0.7429,
+        0.8828999999999999,
+        0.8662
+      ]
+    },
+    "guard": {
+      "stats": {
+        "pairs": 5568,
+        "direct": 5568,
+        "corrected": 284,
+        "blocks": 9,
+        "skipped_rows": 0,
+        "rest": [
+          48,
+          7,
+          15,
+          13,
+          9
+        ],
+        "gated": 0,
+        "route": "guard",
+        "width": 3,
+        "state_bytes": 2112,
+        "adaptive_resets": 0
+      },
+      "times_ms": [
+        0.573,
+        0.7231,
+        0.8328,
+        1.0588,
+        1.0798999999999999
+      ]
+    },
+    "buffer": {
+      "stats": {
+        "pairs": 3552,
+        "direct": 3552,
+        "corrected": 242,
+        "blocks": 7,
+        "skipped_rows": 0,
+        "rest": [
+          48,
+          0,
+          0,
+          1,
+          1
+        ],
+        "gated": 0,
+        "route": "guard",
+        "width": 6,
+        "state_bytes": 3840,
+        "adaptive_resets": 0
+      },
+      "times_ms": [
+        0.48479999999999995,
+        0.727,
+        0.7178,
+        0.8170999999999999,
+        0.8265
+      ]
+    },
+    "reserve": {
+      "stats": {
+        "pairs": 3540,
+        "direct": 3540,
+        "corrected": 242,
+        "blocks": 7,
+        "skipped_rows": 0,
+        "rest": [
+          48,
+          0,
+          0,
+          1,
+          1
+        ],
+        "gated": 0,
+        "route": "reserve",
+        "width": 6,
+        "state_bytes": 3840,
+        "adaptive_resets": 0
+      },
+      "times_ms": [
+        1.059,
+        0.8692,
+        1.1865999999999999,
+        1.2524,
+        1.3637
+      ]
+    },
+    "delta": {
+      "stats": {
+        "pairs": 5346,
+        "direct": 5346,
+        "corrected": 285,
+        "blocks": 9,
+        "skipped_rows": 0,
+        "rest": [
+          48,
+          7,
+          15,
+          14,
+          9
+        ],
+        "gated": 0,
+        "route": "delta",
+        "width": 3,
+        "state_bytes": 2112,
+        "adaptive_resets": 0
+      },
+      "times_ms": [
+        0.9712999999999999,
+        1.1339,
+        1.5227,
+        1.5663,
+        0.9883
+      ]
+    }
+  },
+  "order": [
+    [
+      "guard",
+      "mixed",
+      "buffer",
+      "delta",
+      "auto",
+      "cache",
+      "reserve"
+    ],
+    [
+      "guard",
+      "auto",
+      "buffer",
+      "cache",
+      "delta",
+      "mixed",
+      "reserve"
+    ],
+    [
+      "cache",
+      "guard",
+      "mixed",
+      "reserve",
+      "auto",
+      "delta",
+      "buffer"
+    ],
+    [
+      "cache",
+      "auto",
+      "mixed",
+      "buffer",
+      "delta",
+      "guard",
+      "reserve"
+    ],
+    [
+      "delta",
+      "auto",
+      "reserve",
+      "buffer",
+      "guard",
+      "cache",
+      "mixed"
+    ]
+  ]
+}

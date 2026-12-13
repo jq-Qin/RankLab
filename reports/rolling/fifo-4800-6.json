@@ -1,0 +1,257 @@
+{
+  "name": "fifo-4800-6",
+  "direct_pairs": 4718592,
+  "reference": "1013a676002c23c21be904566e3d61e90ecfac8760b9f4a1dab8605592be485d",
+  "inputs": [
+    "8f419bda5acf5665f39ed54966a31b66eaf6ad89b5fe18bfb324b73b4bef4e96",
+    "6273803cc139ef5b045c209ee542e06b021ccc99649277b32c354f9bb885876f"
+  ],
+  "methods": {
+    "mixed": {
+      "ms": [
+        41.174,
+        37.4521,
+        37.472,
+        36.69,
+        34.3454,
+        36.2345,
+        35.8383
+      ],
+      "stats": {
+        "pairs": 4718592,
+        "direct": 21148,
+        "corrected": 3980,
+        "blocks": 24,
+        "skipped_rows": 0,
+        "rest": [],
+        "gated": 0,
+        "route": "mixed",
+        "width": 0,
+        "state_bytes": 0,
+        "adaptive_resets": 0
+      }
+    },
+    "buffer": {
+      "ms": [
+        20.0997,
+        19.200599999999998,
+        14.3125,
+        17.5462,
+        14.2334,
+        15.6427,
+        21.183799999999998
+      ],
+      "stats": {
+        "pairs": 758784,
+        "direct": 8477,
+        "corrected": 1098,
+        "blocks": 47,
+        "skipped_rows": 0,
+        "rest": [
+          256,
+          31,
+          43,
+          82,
+          90,
+          102,
+          109,
+          69,
+          16,
+          5,
+          2,
+          2,
+          8,
+          14,
+          14,
+          27,
+          25,
+          12,
+          6,
+          2,
+          2,
+          2,
+          9,
+          14
+        ],
+        "gated": 5732,
+        "route": "guard",
+        "width": 8,
+        "state_bytes": 26624,
+        "adaptive_resets": 0
+      }
+    },
+    "reserve": {
+      "ms": [
+        27.1086,
+        20.2272,
+        17.769099999999998,
+        18.8297,
+        20.1677,
+        23.0812,
+        20.9743
+      ],
+      "stats": {
+        "pairs": 754668,
+        "direct": 17773,
+        "corrected": 2623,
+        "blocks": 47,
+        "skipped_rows": 0,
+        "rest": [
+          256,
+          31,
+          43,
+          82,
+          90,
+          102,
+          109,
+          69,
+          16,
+          5,
+          2,
+          2,
+          8,
+          14,
+          14,
+          27,
+          25,
+          12,
+          6,
+          2,
+          2,
+          2,
+          9,
+          14
+        ],
+        "gated": 4207,
+        "route": "reserve",
+        "width": 8,
+        "state_bytes": 26624,
+        "adaptive_resets": 0
+      }
+    },
+    "auto": {
+      "ms": [
+        14.871699999999999,
+        14.0741,
+        15.074599999999998,
+        16.6048,
+        13.2511,
+        15.664,
+        16.1878
+      ],
+      "stats": {
+        "pairs": 785664,
+        "direct": 7793,
+        "corrected": 1130,
+        "blocks": 47,
+        "skipped_rows": 0,
+        "rest": [
+          256,
+          33,
+          44,
+          83,
+          92,
+          103,
+          110,
+          78,
+          18,
+          8,
+          3,
+          2,
+          8,
+          18,
+          16,
+          28,
+          27,
+          14,
+          6,
+          3,
+          3,
+          3,
+          9,
+          12
+        ],
+        "gated": 5735,
+        "route": "guard",
+        "width": 7,
+        "state_bytes": 23552,
+        "adaptive_resets": 0
+      }
+    },
+    "cache": {
+      "ms": [
+        17.0246,
+        22.0232,
+        17.2213,
+        21.2992,
+        19.4193,
+        18.2439,
+        18.1478
+      ],
+      "stats": {
+        "pairs": 231936,
+        "direct": 21148,
+        "corrected": 3980,
+        "blocks": 24,
+        "skipped_rows": 0,
+        "rest": [],
+        "gated": 0,
+        "route": "cache",
+        "width": 0,
+        "state_bytes": 786432,
+        "adaptive_resets": 0
+      }
+    }
+  },
+  "order": [
+    [
+      "cache",
+      "auto",
+      "reserve",
+      "mixed",
+      "buffer"
+    ],
+    [
+      "cache",
+      "mixed",
+      "buffer",
+      "reserve",
+      "auto"
+    ],
+    [
+      "buffer",
+      "cache",
+      "mixed",
+      "auto",
+      "reserve"
+    ],
+    [
+      "cache",
+      "mixed",
+      "buffer",
+      "auto",
+      "reserve"
+    ],
+    [
+      "auto",
+      "buffer",
+      "mixed",
+      "reserve",
+      "cache"
+    ],
+    [
+      "cache",
+      "reserve",
+      "buffer",
+      "mixed",
+      "auto"
+    ],
+    [
+      "cache",
+      "auto",
+      "reserve",
+      "buffer",
+      "mixed"
+    ]
+  ]
+}
