@@ -1,0 +1,106 @@
+\begin{thebibliography}{10}
+
+\bibitem{alipour2023}
+Sharareh Alipour and Salman Parsa.
+\newblock Hardness of uncertain segment cover, contiguous {SAT} and visibility with uncertain obstacles.
+\newblock {\em Discrete Mathematics, Algorithms and Applications}, 15(1):2250063, 2023.
+\newblock \href {https://doi.org/10.1142/S179383092250063X} {\path{doi:10.1142/S179383092250063X}}.
+
+\bibitem{bampis2021}
+Evripidis Bampis, Christoph D{\"u}rr, Thomas Erlebach, Murilo~Santos de~Lima, Nicole Megow, and Jens Schl{\"o}ter.
+\newblock Orienting (hyper)graphs under explorable stochastic uncertainty.
+\newblock In {\em 29th Annual European Symposium on Algorithms ({ESA})}, volume 204 of {\em LIPIcs}, pages 10:1--10:18, 2021.
+\newblock \href {https://doi.org/10.4230/LIPIcs.ESA.2021.10} {\path{doi:10.4230/LIPIcs.ESA.2021.10}}.
+
+\bibitem{bruce2005}
+Richard Bruce, Michael Hoffmann, Danny Krizanc, and Rajeev Raman.
+\newblock Efficient update strategies for geometric computing with uncertainty.
+\newblock {\em Theory of Computing Systems}, 38(4):411--423, 2005.
+\newblock \href {https://doi.org/10.1007/s00224-004-1180-4} {\path{doi:10.1007/s00224-004-1180-4}}.
+
+\bibitem{connelly2021}
+Robert Connelly, Steven~J. Gortler, and Louis Theran.
+\newblock Global rigidity of complete bipartite graphs.
+\newblock arXiv:2105.01389, 2021.
+\newblock \href {https://doi.org/10.48550/arXiv.2105.01389} {\path{doi:10.48550/arXiv.2105.01389}}.
+
+\bibitem{diwan2026}
+Haya Diwan, Lisa Hellerstein, Nicole Megow, and Jens Schl{\"o}ter.
+\newblock Optimal verification of a minimum-weight basis in an uncertainty matroid.
+\newblock In {\em 43rd International Symposium on Theoretical Aspects of Computer Science ({STACS})}, volume 364 of {\em LIPIcs}, pages 32:1--32:20, 2026.
+\newblock \href {https://doi.org/10.4230/LIPIcs.STACS.2026.32} {\path{doi:10.4230/LIPIcs.STACS.2026.32}}.
+
+\bibitem{dokmanic2015}
+Ivan Dokmanic, Reza Parhizkar, Juri Ranieri, and Martin Vetterli.
+\newblock {Euclidean} distance matrices: Essential theory, algorithms, and applications.
+\newblock {\em IEEE Signal Processing Magazine}, 32(6):12--30, 2015.
+\newblock \href {https://doi.org/10.1109/MSP.2015.2398954} {\path{doi:10.1109/MSP.2015.2398954}}.
+
+\bibitem{durr2026}
+Christoph D{\"u}rr, Arturo Merino, Jos{\'e}~A. Soto, and Jos{\'e} Verschae.
+\newblock Set selection with uncertain weights: Non-adaptive queries and thresholds.
+\newblock In {\em Combinatorial Algorithms ({IWOCA})}, volume 16587 of {\em Lecture Notes in Computer Science}, pages 281--295, 2026.
+\newblock \href {https://doi.org/10.1007/978-3-032-27732-9_20} {\path{doi:10.1007/978-3-032-27732-9_20}}.
+
+\bibitem{erlebach2015}
+Thomas Erlebach and Michael Hoffmann.
+\newblock Query-competitive algorithms for computing with uncertainty.
+\newblock {\em Bulletin of the {EATCS}}, 2015.
+\newblock No.~116.
+\newblock URL: \url{https://bulletin.eatcs.org/index.php/beatcs/article/view/335}.
+
+\bibitem{hoffmann2008}
+Michael Hoffmann, Thomas Erlebach, Danny Krizanc, Mat{\'u}s Mihal'{\'a}k, and Rajeev Raman.
+\newblock Computing minimum spanning trees with uncertainty.
+\newblock In {\em 25th International Symposium on Theoretical Aspects of Computer Science ({STACS})}, volume~1 of {\em LIPIcs}, pages 277--288, 2008.
+\newblock \href {https://doi.org/10.4230/LIPIcs.STACS.2008.1358} {\path{doi:10.4230/LIPIcs.STACS.2008.1358}}.
+
+\bibitem{huttenlocher1993}
+Daniel~P. Huttenlocher, Gregory~A. Klanderman, and William~J. Rucklidge.
+\newblock Comparing images using the {Hausdorff} distance.
+\newblock {\em IEEE Transactions on Pattern Analysis and Machine Intelligence}, 15(9):850--863, 1993.
+\newblock \href {https://doi.org/10.1109/34.232073} {\path{doi:10.1109/34.232073}}.
+
+\bibitem{hyndman1996}
+Rob~J. Hyndman and Yanan Fan.
+\newblock Sample quantiles in statistical packages.
+\newblock {\em The American Statistician}, 50(4):361--365, 1996.
+\newblock \href {https://doi.org/10.1080/00031305.1996.10473566} {\path{doi:10.1080/00031305.1996.10473566}}.
+
+\bibitem{kahan1991}
+Simon Kahan.
+\newblock A model for data in motion.
+\newblock In {\em 23rd Annual {ACM} Symposium on Theory of Computing ({STOC})}, pages 267--277, 1991.
+\newblock \href {https://doi.org/10.1145/103418.103449} {\path{doi:10.1145/103418.103449}}.
+
+\bibitem{karp1972}
+Richard~M. Karp.
+\newblock Reducibility among combinatorial problems.
+\newblock In {\em Complexity of Computer Computations}, pages 85--103. Springer US, 1972.
+\newblock \href {https://doi.org/10.1007/978-1-4684-2001-2_9} {\path{doi:10.1007/978-1-4684-2001-2_9}}.
+
+\bibitem{kiraly2015}
+Franz~J. Kir{\'a}ly, Louis Theran, and Ryota Tomioka.
+\newblock The algebraic combinatorial approach for low-rank matrix completion.
+\newblock {\em Journal of Machine Learning Research}, 16(41):1391--1436, 2015.
+\newblock URL: \url{https://jmlr.org/papers/v16/kiraly15a.html}.
+
+\bibitem{knauer2011}
+Christian Knauer, Maarten L{\"o}ffler, Marc Scherfenberg, and Thomas Wolle.
+\newblock The directed {Hausdorff} distance between imprecise point sets.
+\newblock {\em Theoretical Computer Science}, 412(32):4173--4186, 2011.
+\newblock \href {https://doi.org/10.1016/j.tcs.2011.01.039} {\path{doi:10.1016/j.tcs.2011.01.039}}.
+
+\bibitem{loffler2010}
+Maarten L{\"o}ffler and Marc van Kreveld.
+\newblock Largest and smallest convex hulls for imprecise points.
+\newblock {\em Algorithmica}, 56(2):235--269, 2010.
+\newblock \href {https://doi.org/10.1007/s00453-008-9174-2} {\path{doi:10.1007/s00453-008-9174-2}}.
+
+\bibitem{merino2019}
+Arturo~I. Merino and Jos{\'e}~A. Soto.
+\newblock The minimum cost query problem on matroids with uncertainty areas.
+\newblock In {\em 46th International Colloquium on Automata, Languages, and Programming ({ICALP})}, volume 132 of {\em LIPIcs}, pages 83:1--83:14, 2019.
+\newblock \href {https://doi.org/10.4230/LIPIcs.ICALP.2019.83} {\path{doi:10.4230/LIPIcs.ICALP.2019.83}}.
+
+\end{thebibliography}

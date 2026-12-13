@@ -1,0 +1,1200 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.10in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={Mandatory Pairs and Minimum Query Sets for Quantiles of Nearest-Neighbor Distances},
+ pdfauthor={Jiaqian Qin},
+ pdfsubject={Computational geometry and query complexity}}
+\urlstyle{same}
+\definecolor{ink}{HTML}{173247}
+\definecolor{accent}{HTML}{006863}
+\definecolor{rust}{HTML}{9D4129}
+\pagestyle{plain}
+\raggedbottom
+\setlength{\emergencystretch}{1.2em}
+\setlength{\textfloatsep}{13pt plus 3pt minus 3pt}
+\setlength{\abovecaptionskip}{6pt}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\NP}{\mathbf{NP}}
+\newcommand{\PP}{\mathbf{P}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\Fseven}{F^{(7)}_\alpha}
+\newcommand{\Gseven}{G^{(7)}_\alpha}
+\newcommand{\sect}[1]{Section~\ref{#1}}
+\newcommand{\lem}[1]{Lemma~\ref{#1}}
+\newcommand{\thm}[1]{Theorem~\ref{#1}}
+
+\title{\bfseries Mandatory Pairs and Minimum Query Sets\\[3pt]
+  for Quantiles of Nearest-Neighbor Distances}
+\author{Jiaqian Qin\\[3pt]
+  \normalsize Sun Yat-sen University\\[1pt]
+  \small\href{mailto:qinjq8@mail2.sysu.edu.cn}{\texttt{qinjq8@mail2.sysu.edu.cn}}}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Each point of two indexed families has a finite list of candidate sites.
+A query reveals one cross-distance. We seek a smallest batch determining
+a quantile of the pooled nearest-neighbor distances or the larger of
+the directional quantiles. A pair is mandatory if every sufficient
+batch contains it. A rank obstruction excludes mandatory pairs in
+affine general position with at least $d+2$ points per side. On the
+line we give a polynomial-time test even with coincident sites.
+For every fixed rational $0<\alpha\le1$, deciding necessity is
+NP-complete in every fixed dimension at least two. Yet even on the
+line with no mandatory pair, distinguishing a minimum batch size of
+one from at least $1+\alpha N/2$ for $N$ points per side is NP-hard.
+The same gap holds for optimal deterministic query depth. Both
+reductions use distinct sites and binary uncertainty on one side,
+and cover nearest ranks and Type~7 interpolation, including the
+Hausdorff distance. In this binary model the two costs coincide and
+are computable in polynomial time at $\alpha=0$. At the pooled median
+a linear batch can coexist with logarithmic depth.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A range measurement gives a distance between two devices without
+locating either in a common frame~\cite{dokmanic2015}. Suppose each
+point in two families has a finite list of possible positions. We can
+query the distance $D_{ij}$ between row point $i$ and column point $j$.
+The distinction from querying a position matters even for fixed rows.
+A column position would determine every entry in that column. A single
+distance cannot distinguish two sites if the queried row lies on their
+bisector. We seek the fewest distance queries that determine an exact
+scalar, such as the Hausdorff distance, without requiring coordinate
+recovery by multilateration.
+
+A batch \emph{suffices} if its answers determine the scalar for every realization.
+A pair is \emph{mandatory} if every sufficient batch contains it.
+For direct queries to independent interval data, a coordinate is
+mandatory exactly when varying it alone can change the value.
+Any two inputs agreeing on these coordinates can be joined by changing
+the others one at a time within the Cartesian product. Each change
+preserves the value. Hence the mandatory coordinates form the unique
+minimum sufficient batch.
+
+Here the choices of positions are independent, but the entries are
+coupled. Expanding $D_{ij}^2=\|x_i\|^2+\|y_j\|^2-2x_i^\top y_j$
+gives two matrices of rank at most one and one of rank at most $d$.
+Thus the matrix of squared distances has rank at most $d+2$.
+Changing one entry alone may be impossible. How much does local
+necessity tell us about the minimum batch size $\OPT$ or the optimal
+worst-case deterministic adaptive cost $D^*$?
+
+\paragraph{Two $40\times40$ examples.}
+At the $95$th percentile consider two instances on the line, each with
+40 fixed rows and 40 columns. In both, 28 columns have two possible
+positions, distinguishable from any row. No single pair is mandatory.
+In the first instance one measurement determines a nonconstant answer.
+In the second there is a realization at which moving \emph{any one}
+of the 28 uncertain points changes the answer. Even an adaptive
+algorithm must examine all 28 columns on that realization. Thus
+$\OPT=D^*=1$ in the first instance and $\OPT=D^*=28$ in the second
+(\sect{sec:encoding}).
+
+\paragraph{Results.}
+We take the quantile of the pooled row and column minima or the
+larger of the two directional quantiles. Both give the symmetric
+Hausdorff distance at $\alpha=1$. Table~\ref{tab:results} covers
+nearest ranks and Type~7 interpolation.
+
+A witness to necessity must preserve all but one distance. A centered
+rank constraint then forces a loss of affine dimension on one side
+(\lem{lem:rank}). On the line this forces a coincidence if each side
+has at least three points. In the plane arbitrarily many distinct
+points can lie on one perpendicular bisector. A reflection isolates
+a single distance whose necessity is NP-complete to decide.
+
+For each fixed rational $\alpha\in(0,1]$, even on the line with no
+mandatory pair, it is NP-hard to distinguish cost one from cost at
+least $1+\alpha N/2$ for $N$ points per side. This holds for both
+costs and rules out polynomial-time $o(N)$-factor batch approximation
+on positive-optimum instances unless $\PP=\NP$. The gap survives
+affine general position on each side. At $\alpha=0$ both costs are
+easy to compute for fixed rows and binary columns. At the pooled
+median they can differ exponentially.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Results for both quantile conventions. Binary means fixed rows
+and at most two sites per column. GP denotes affine general position
+on each side, $+$ a fixed rational $0<\alpha\le1$. The gap is $1$
+versus at least $1+\alpha N/2$. The last two rows use the pooled median
+with $r=2^s$. Proposition~\ref{prop:decision} gives the decision bounds.}
+\label{tab:results}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\vspace{3pt}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}llcll@{}}
+\toprule
+Problem & Sites & $\alpha$ & Result & Reference\\
+\midrule
+Pair, $\OPT$, $D^*$ & Any $d$, binary & $0$ & $\PP$, $D^*=\OPT$ & Prop.~\ref{prop:zero}\\
+\midrule
+Mandatory pair & Line, distinct, $n,m\ge3$ & all & None & Cor.~\ref{cor:empty}\\
+ & Line, arbitrary lists & input & $\PP$ & Thm.~\ref{thm:line}\\
+ & $d\ge2$, GP, $n,m\ge d+2$ & all & None & Cor.~\ref{cor:empty}\\
+ & $d\ge2$, distinct, binary & $+$ & NP-complete & Thm.~\ref{thm:plane}\\
+\midrule
+$\OPT$, $D^*$ & Line, distinct, binary & $+$ & NP-hard gap & Thm.~\ref{thm:budget}\\
+ & $d\ge2$, GP, binary & $+$ & NP-hard gap & Prop.~\ref{prop:gp}\\
+ & Line, one $r$-site column & $1/2$ & $(r+1,2)$ possible & Prop.~\ref{prop:adaptive}\\
+ & Line, distinct, binary & $1/2$ & $(r+s,s+1)$ possible & Prop.~\ref{prop:adaptive}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Related Work}
+
+\paragraph{Explorable uncertainty.}
+Kahan studied selection when individual values can be queried within
+given bounds~\cite{kahan1991}. Erlebach and Hoffmann survey the
+query-competitive framework~\cite{erlebach2015}. In geometric problems
+an update can reveal a point position, as in work on maximal points and
+convex hulls~\cite{bruce2005}. Hoffmann et al.~\cite{hoffmann2008}
+consider both uncertain edge weights and uncertain vertex locations
+for minimum spanning trees. Our queries reveal one cross-distance,
+including when both endpoints are uncertain.
+
+For matroids and other set systems, a nonadaptive query set may be
+required to admit, after every possible answer, a solution optimal for
+all remaining completions~\cite{durr2026,merino2019}. Such a solution
+can have different values across those completions. Here the value itself
+must be determined. Verification starts with a particular realization
+and asks which answers certify a solution~\cite{diwan2026}. Mandatory
+vertices have also been defined relative to a given
+realization~\cite{bampis2021}. Our intersection is over batches
+sufficient for all realizations.
+
+\paragraph{Imprecise points and coverage.}
+L\"offler and van Kreveld~\cite{loffler2010} study extremal convex
+hulls of imprecise points. Knauer et al.~\cite{knauer2011} bound the
+directed Hausdorff distance over realizations of planar disks.
+Ranked nearest distances occur in partial Hausdorff
+matching~\cite{huttenlocher1993}. We ask which observations determine
+the realized statistic. At a fixed radius, choosing one of two column
+sites on the line covers rows in one of two intervals, as in uncertain
+segment cover~\cite{alipour2023}. Our reduction also controls reverse
+distances and gives the same maximum on every failed covering.
+
+\paragraph{Distance completion and rigidity.}
+Euclidean distance matrices encode squared distances and support
+reconstruction from partial data~\cite{dokmanic2015}. Low-rank
+completion studies, among other questions, whether particular entries
+are recoverable~\cite{kiraly2015}. For complete bipartite frameworks,
+generic global rigidity concerns uniqueness of the configuration up to
+congruence from its cross-distances~\cite{connelly2021}. We need only
+one missing entry, and the configurations witnessing necessity can be
+degenerate. The minor in \lem{lem:rank} applies to each realization
+without a genericity assumption.
+
+\section{Observations and Geometric Constraints}\label{sec:model}
+
+\paragraph{Input and output.}
+For each of $n$ rows and $m$ columns, $n,m\ge 1$, we are given explicit
+nonempty finite lists $A_i,B_j\subset\Q^d$, respectively. A
+\emph{realization} chooses $x_i\in A_i$ and $y_j\in B_j$ independently
+for every index. We number rows and columns from zero. Sites may coincide
+unless we require \emph{globally distinct sites}, meaning that all
+positions in the union of the lists, counted with their list labels, are
+pairwise distinct. Write
+\[
+ D_{ij}=\|x_i-y_j\|_2,\qquad
+ a_i=\min_j D_{ij},\qquad b_j=\min_i D_{ij}.
+\]
+For a list $z$ of length $\ell$, write $z_{(k)}$ for its $k$th smallest
+entry, counting multiplicities. Our two rank statistics are
+\[
+ F_R=(a\mathbin\Vert b)_{(R)},\qquad
+ G_{r,s}=\max\{a_{(r)},b_{(s)}\},
+\]
+where $\Vert$ denotes concatenation, $1\le R\le n+m$, $1\le r\le n$,
+and $1\le s\le m$. For the nearest-rank quantile $Q_\alpha(z)$ we use
+$k=\max\{1,\lceil\alpha\ell\rceil\}$, so the zeroth quantile is the minimum.
+The interpolated quantile of Type~7~\cite{hyndman1996} uses
+$t=\alpha(\ell-1)$, $k=1+\lfloor t\rfloor$, and $\lambda=t-\lfloor t\rfloor$.
+It is
+\[
+ Q^{(7)}_\alpha(z)=
+ \begin{cases}
+ z_{(k)} & \lambda=0,\\
+ (1-\lambda)z_{(k)}+\lambda z_{(k+1)} & \lambda>0.
+ \end{cases}
+\]
+In particular the interpolation is applied to distances before taking
+the directional maximum. We write
+\[
+ F(\alpha)=Q_\alpha(a\mathbin\Vert b),\qquad
+ G(\alpha)=\max\{Q_\alpha(a),Q_\alpha(b)\},
+\]
+and use $\Fseven,\Gseven$ for the corresponding expressions with
+$Q^{(7)}_\alpha$. Here $\alpha\in[0,1]$ is rational. All rationals
+are binary-encoded numerator--denominator pairs.
+
+\paragraph{Information.}
+A query to $(i,j)$ returns $D_{ij}$ exactly. A set $S$ of pairs is
+\emph{sufficient} for a statistic $f$ if any two realizations agreeing on
+all its answers have the same value of $f$. A batch is chosen before any
+answer is seen. Let $\OPT$ be the minimum cardinality of a sufficient
+batch and $D^*$ the minimum worst-case depth of a deterministic decision
+tree computing $f$ exactly. Only queries are charged, so $D^*\le\OPT$.
+We study the complexity of deciding necessity and optimizing the query
+budget from the lists. We impose no time bound on decoding a sufficient
+transcript.
+
+For each pair of realizations with different outputs, consider the
+entries on which they differ. A batch suffices exactly when it hits
+every such difference set. The mandatory pairs correspond to singleton
+difference sets.
+
+\begin{lemma}[Witness for a mandatory pair]\label{lem:witness}
+A pair $e$ is mandatory if and only if two realizations agree everywhere
+outside $e$ and have different outputs.
+\end{lemma}
+\begin{proof}
+Such realizations defeat every batch omitting $e$. Conversely, if $e$ is
+mandatory, the batch of all other pairs fails to be sufficient.
+\end{proof}
+
+Relabel the tested pair as $(0,0)$. Call its endpoints \emph{marked} and
+the other points \emph{unmarked}. The next condition holds separately in
+each realization of a witness.
+
+\begin{lemma}[Rank obstruction]\label{lem:rank}
+If the unmarked rows and the unmarked columns each affinely span
+$\R^d$ in one realization, then $n,m\ge d+2$ and the distances
+outside $(0,0)$ uniquely determine $D_{00}$ among all realizations
+in $\R^d$.
+\end{lemma}
+\begin{proof}
+An affine spanning set needs at least $d+1$ points, all unmarked here.
+Fix $i_*,j_*>0$ and form the matrix
+\[
+ C_{ij}=D_{ij}^2-D_{i j_*}^2-D_{i_* j}^2+D_{i_* j_*}^2
+       =-2(x_i-x_{i_*})^\top(y_j-y_{j_*}).
+\]
+Its rank is at most $d$. From each unmarked side choose $d$ independent
+difference vectors. They give an invertible $d\times d$ submatrix of
+$C$, being the product of two nonsingular matrices up to a nonzero
+factor. Border it with row and column zero. The determinant of the
+resulting matrix is zero and is affine in $C_{00}$, with nonzero
+coefficient equal up to sign to the known minor. This determines $C_{00}$,
+hence $D_{00}^2$ and its nonnegative square root.
+\end{proof}
+
+We say the sites are in \emph{affine general position on each side}
+if on either side no $d+1$ candidate sites lie in an affine hyperplane.
+Sites are counted with their list labels. No condition is imposed on a
+set mixing rows and columns.
+
+\begin{corollary}[General position]\label{cor:empty}
+For $d\ge1$ and $n,m\ge d+2$, affine general position on each side
+implies that the mandatory set is empty for every statistic of the
+distance matrix. In particular, globally distinct sites suffice on the
+line when $n,m\ge3$.
+\end{corollary}
+\begin{proof}
+After deleting the marked endpoints in any realization, choose $d+1$
+remaining points on each side. Both choices affinely span $\R^d$.
+Lemmas~\ref{lem:witness} and~\ref{lem:rank} exclude a witness for
+every pair. On the line an affine hyperplane is a single point.
+\end{proof}
+
+\paragraph{The one-sided binary model.}
+Here every row is fixed and each column is fixed or has two possible
+positions. A query in a binary column is \emph{informative} if its two
+possible answers differ. A binary column is \emph{essential} if some
+assignment to all other columns makes flipping this column change $f$.
+
+\begin{lemma}[Reading essential columns]\label{lem:bits}
+In the one-sided binary model a batch is sufficient exactly when it
+contains an informative query in each essential column. Consequently
+$\OPT$ equals the number of essential columns and is at most $m$.
+A pair is mandatory exactly when it is the only informative query in
+an essential column. All other rows then lie on the perpendicular
+bisector hyperplane of the two sites of that column.
+\end{lemma}
+\begin{proof}
+The two realizations witnessing essentiality can be distinguished only
+by an informative query in that column. At least one exists, since the
+statistic depends only on distances. Conversely, two realizations with
+the same answers to the stated queries agree on all essential bits.
+Change their remaining differing bits one by one. Independence makes
+each change feasible, and inessentiality preserves the output at each
+step. The characterization of mandatory pairs follows by choosing one
+informative query per essential column. A row gives equal distances to
+two distinct sites exactly on their perpendicular bisector.
+\end{proof}
+
+\begin{lemma}[Exact comparisons]\label{lem:exact}
+For all four quantile statistics, a proposed witness from
+\lem{lem:witness} can be verified in polynomial bit complexity, including
+when the rational quantile is part of the input.
+\end{lemma}
+\begin{proof}
+Give each realization by its list indices. Squared distances are rational,
+so equality outside the marked pair, nearest neighbors and order
+statistics can be checked exactly. For Type~7 absorb each nonnegative
+coefficient into its radicand by squaring the coefficient. Each value
+before the directional maximum has the form $\sqrt a+\sqrt b$ with
+$a,b$ nonnegative rationals. On squaring the two nonnegative values to
+be compared, the difference has the form $c+\sqrt u-\sqrt v$. If $c<0$,
+exchange the values and reverse the result. For $c\ge 0$, compare
+$c+\sqrt u$ with $\sqrt v$ by squaring. The sign sought is that of
+$z+2c\sqrt u$, where $z=c^2+u-v$. For $z\ge 0$ it is positive except
+when $z=0$ and $cu=0$, which gives equality. For $z<0$ compare
+$4c^2u$ with $z^2$. These tests also select the larger direction.
+The number of squarings per comparison is constant and all rational
+operands have polynomial bit length.
+\end{proof}
+
+\begin{proposition}[The minimum]\label{prop:zero}
+In the one-sided binary model and in any dimension, at $\alpha=0$
+one can find all mandatory pairs, an optimal batch, and both costs
+$\OPT=D^*$ in polynomial time.
+\end{proposition}
+\begin{proof}
+Both quantile conventions take the minimum, so
+\[
+ F(0)=G(0)=F^{(7)}_0=G^{(7)}_0=\min_{i,j}D_{ij}=\min_j b_j.
+\]
+The two possible values of $b_j$ depend only on column $j$. Write
+them as $u_j\le w_j$, repeating the value of a fixed column. Put
+$U=\min_j w_j$. A column is essential exactly when
+\[
+ u_j<U
+ \quad\Longleftrightarrow\quad
+ u_j<w_j\ \text{ and }\ u_j<\min_{k\ne j}w_k,
+\]
+with $\min\varnothing=+\infty$. Indeed, if $u_j\ge U$, either its
+two values coincide or another column always attains at most $u_j$.
+Conversely, choose all columns to attain their maxima. The output is
+$U$, and switching any column with $u_j<U$ strictly decreases it.
+Thus equality at the threshold never suffices for essentiality.
+
+On this one realization a correct deterministic tree must make an
+informative query in each essential column. Otherwise the corresponding
+switch leaves every answer on the path unchanged. This matches the
+batch bound of \lem{lem:bits}, which also gives the mandatory pairs.
+One scan of the candidate cross-distances finds the extrema and
+informative rows using only rational squared distances.
+\end{proof}
+
+\section{Deciding Necessity on the Line}\label{sec:line}
+
+A side with at least one unmarked point \emph{collapses} if all its
+unmarked points occupy the same site. We first show that the
+two realizations in a witness can be processed using the same side.
+
+\begin{lemma}[Eliminating opposite collapses]\label{lem:opposite}
+On the line, suppose $n,m\ge 2$ and two realizations agree outside
+$(0,0)$ but differ there. Either the unmarked rows collapse in both
+realizations or the unmarked columns collapse in both.
+\end{lemma}
+\begin{proof}
+By \lem{lem:rank} at least one side collapses in each realization.
+Suppose there is no common side. Interchanging the realizations if
+necessary, let the first have all unmarked rows at $p$ and the second
+all unmarked columns at $q$. Denote the marked positions by $x,y$
+and $x',y'$. For every $i,j>0$,
+\[
+ D_{ij}=|p-y_j|=|x'_i-q|=D'_{ij}.
+\]
+Fixing one $i$ makes $|p-y_j|$ constant over $j$. Fixing one $j$
+then gives the same constant $z$ for $|x'_i-q|$ for all $i$.
+These choices require only one unmarked index on each side.
+The other shared distances satisfy
+\[
+ |x-y_j|=|x'-q|=:h,\qquad |x'_i-y'|=|p-y|=:\ell .
+\]
+Since there is no common collapse, the first realization has two
+distinct unmarked column positions. Both $p$ and $x$ are equidistant
+from these two positions, so both are their midpoint. Thus $x=p$
+and $h=z$. In the second realization two distinct unmarked rows
+likewise give $y'=q$ and $\ell=z$. Hence
+$|x-y|=\ell=z=h=|x'-y'|$, a contradiction.
+\end{proof}
+
+Let $\calD$ be the sorted set of distances between all row and column
+candidates. A \emph{cut} $t\in\calD$ records the counts
+$R_t=\#\{i:a_i\le t\}$ and $C_t=\#\{j:b_j\le t\}$.
+The dynamic program below processes the unmarked points on one side
+in sequence. We use brackets for indicators and identify Boolean values
+with zero and one.
+
+\begin{lemma}[Simultaneous counts]\label{lem:counts}
+For any constant number of prescribed cuts, one can enumerate in
+polynomial time all attainable joint vectors of row and column counts
+for pairs of realizations agreeing outside $(0,0)$ and differing there.
+\end{lemma}
+\begin{proof}
+Enumerate $x,x'\in A_0$ and $y,y'\in B_0$ with
+$\rho=|x-y|<|x'-y'|=\rho'$, ordering the realizations by the marked
+distance. Swapping the two count vectors recovers the reverse order.
+At a given cut put $w=[\rho\le t]$ in the first realization and
+$w=[\rho'\le t]$ in the second.
+
+\smallskip\noindent\emph{Both sides have unmarked points.}
+By \lem{lem:opposite} it suffices to treat a common row collapse
+and its transpose. Guess $p,p'\in\bigcap_{i>0} A_i$ and require
+$|p-y|=|p'-y'|=\ell$. For each $j>0$ retain exactly the pairs
+$z,z'\in B_j$ satisfying
+\begin{equation}\label{eq:compat}
+ |p-z|=|p'-z'|,\qquad |x-z|=|x'-z'|.
+\end{equation}
+At cut $t$ write $L=[\ell\le t]$, $u=[|p-z|\le t]$ and
+$v=[|x-z|\le t]$. Start with $(A,B,c)=(L,0,0)$ and, for each
+unmarked column, extend each reachable state by each retained pair via
+\begin{equation}\label{eq:state}
+ (A,B,c)\longmapsto (A\lor u,\ B\lor v,\ c+[u\lor v]).
+\end{equation}
+Here $A$ records whether the common unmarked row has a neighbor
+within the cut, including the marked column. The bit $B$ records
+whether the marked row has such an unmarked neighbor. The number
+$c$ counts covered unmarked columns. Removing duplicate states
+after each step preserves all three quantities. Terminal counts are
+\begin{equation}\label{eq:counts}
+ R_t=(n-1)A+[B\lor w],\qquad C_t=c+[L\lor w].
+\end{equation}
+Only $w$ may differ between the two realizations. The transpose
+exchanges the lists, the marked endpoints and the two counts.
+
+\smallskip\noindent\emph{One row.}
+For $n=1<m$ let $V_j$ consist of the bits $[|x-z|\le t]$ for
+$z,z'\in B_j$ with $|x-z|=|x'-z'|$. The recurrence and terminal
+counts, for $1\le j<m$ and $c\in S_{m-1}$ at termination, are
+\[
+ S_0=\{0\},\quad S_j=\{c+v:c\in S_{j-1},\ v\in V_j\},\qquad
+ (R_t,C_t)=([(c>0)\lor w],\,c+w).
+\]
+
+\noindent\emph{One column.}
+For $m=1<n$ let $U_i$ consist of the bits $[|z-y|\le t]$ for
+$z,z'\in A_i$ with $|z-y|=|z'-y'|$. For $1\le i<n$ use
+\[
+ S_0=\{0\},\quad S_i=\{c+u:c\in S_{i-1},\ u\in U_i\},\qquad
+ (R_t,C_t)=(c+w,\,[(c>0)\lor w])
+\]
+with $c\in S_{n-1}$. If $n=m=1$ the initial state is terminal
+and $R_t=C_t=w$.
+
+\smallskip\noindent\emph{Joint reachability.}
+For $k$ cuts keep a tuple of $k$ states. Each extension uses the
+\emph{same pair of sites} at every cut, including in the one-row
+and one-column recurrences. Discard a branch with no legal choice.
+Inductively every reachable tuple has a realizing prefix of choices, obtained by extending a predecessor with the chosen pair. Conversely every legal
+prefix follows a transition, since the equalities outside the marked
+entry are exactly the tests imposed on the guesses and on each
+pair. The unused lists are independent of the prefix.
+
+\smallskip\noindent\emph{State count.}
+Sort the cuts as $t_1<\cdots<t_k$. At each prefix, both $A$ and $B$
+are nondecreasing across these cuts. Each is an OR of threshold
+indicators for the same choices of sites. The set of covered unmarked
+columns can only grow, so $0\le c(t_1)\le\cdots\le c(t_k)\le j$ after
+$j$ columns. Each bit sequence has at most $k+1$ patterns. Taking
+successive differences of the counts, including the gaps from zero
+and to $j$, gives $k+1$ nonnegative integers summing to $j$.
+Placing $k$ separators among $j+k$ slots counts these vectors. Thus
+the number of states is at most
+\begin{equation}\label{eq:states}
+ (k+1)^2\binom{j+k}{k}\le (k+1)^2\binom{m-1+k}{k}.
+\end{equation}
+A column collapse exchanges $m$ with $n$. The one-sided boundary
+recurrences need only the count vector. For fixed $k$, both the
+state space and the number of explicit site pairs are polynomial.
+\end{proof}
+
+\begin{theorem}[Necessity on the line]\label{thm:line}
+For arbitrary explicit candidate lists on the line, including coincident
+sites, deciding whether a given pair is mandatory is in $\PP$ for
+$F_R,G_{r,s}$ with any valid binary-encoded ranks. It is also in $\PP$
+for both aggregations under either quantile convention with any
+binary-encoded rational $\alpha\in[0,1]$. With $P$ the total list
+length, the rank tests take $O(P^{10})$ arithmetic and state operations.
+For Type~7 the bounds are $O(P^{19})$ for $\Fseven$ and $O(P^{25})$
+for $\Gseven$.
+\end{theorem}
+\begin{proof}
+Increasing the sole differing entry cannot decrease any of the
+statistics. For ranks we have
+\[
+ F_R\le t\ \Longleftrightarrow\ R_t+C_t\ge R,\qquad
+ G_{r,s}\le t\ \Longleftrightarrow\ R_t\ge r\ \text{and}\ C_t\ge s .
+\]
+Apply \lem{lem:counts} to each single cut $t\in\calD$ and accept if the
+test holds only in the first realization. A strict difference is
+detected at the smaller output, which belongs to $\calD$. In particular
+it is insufficient in general to test only $\rho$. For the distance
+vectors $(0,1)$ and $(2,1)$ realized by a single row at $1$ or $-1$
+and columns at $1,0$, the maximum changes from 1 to 2 but the test
+at zero fails in both cases.
+
+Let $P$ be the sum of the list lengths. For a fixed set of $k\ge1$
+cuts there are $O(P^6)$ guesses of marked and collapsed positions.
+For each guess all site-pair tests together cost $O_k(P^2)$ operations,
+since the sum of squared list lengths is at most $P^2$. For each
+column retain only distinct sequences of the two contribution bits
+$u,v$. There are at most $(k+1)^2$, by monotonicity, and the
+one-sided recurrences need only one sequence.
+By~\eqref{eq:states} a layer has $O_k(P^k)$ states. A direct-address
+array indexed by the two switch positions and $k$ counts removes
+duplicates in $O_k(P^k)$ time per layer, including initialization.
+Over at most $P$ layers this costs $O_k(P^{k+1})$ per guess.
+The sorted set $\calD$ has at most $P^2$ entries. Consequently
+enumerating sets of up to $k$ cuts takes at most
+\begin{equation}\label{eq:time}
+ O_k\bigl(P^{2k}P^6(P^2+P^{k+1})\bigr)=O_k(P^{3k+7})
+\end{equation}
+arithmetic and state operations, including inspection of the terminal
+tuples. Sorting distances and intersecting lists fit within this bound.
+For a rank test $k=1$, giving $O(P^{10})$ operations. Nearest ranks
+are computed by integer arithmetic.
+
+For Type~7 use up to four cuts for the pooled statistic and up to
+six for the directional maximum. For a specified
+order statistic start with bounds $\min\calD$ and $\max\calD$.
+A count at least its rank gives an upper bound $t$. A smaller count
+gives the strict successor of $t$ in $\calD$ as a lower bound. Such
+a successor exists whenever that count is attainable at a valid rank.
+Use the tightest bounds from a joint state, adding counts for pooled
+ranks. Interpolate the bounds with the same nonnegative coefficients.
+
+For the directional maximum, accept when a lower bound on one
+direction in the second realization exceeds both directional upper
+bounds in the first. Joint reachability proves soundness. For
+completeness, take a witness and choose a direction attaining the
+larger output. Use the strict predecessors of its at most two
+participating values as cuts, omitting a predecessor when the value
+is already $\min\calD$. This makes its lower bound exact, even
+with ties. In the smaller realization use the actual values of the
+participating ranks in both directions, at most four further cuts.
+Their upper bounds are exact. Thus some enumerated set detects the
+witness. For the pooled statistic the same argument uses just two
+lower and two upper cuts. Integral interpolation positions need only
+one rank. Substituting $k=4,6$ into~\eqref{eq:time} gives the two
+bounds. On the line the distances are rational. Sorting, counting
+and interpolation use operands of polynomial bit length. The bounds
+establish polynomial time without attempting to minimize the exponents.
+\end{proof}
+
+\section{Encoding Satisfiability by Nearest Distances}\label{sec:encoding}
+
+We construct one family of instances for the two hardness results.
+First we encode a formula in the maximum nearest distance. We then
+arrange that the desired quantile is a strictly increasing function
+of that maximum.
+
+\paragraph{Occurrence bound.}
+Start with a nonempty instance of 3SAT~\cite{karp1972}. Replace the
+$t$ occurrences of a variable by distinct copies $z_1,\ldots,z_t$,
+preserving their signs. For $t\ge 2$ add the clauses
+$(\neg z_i\lor z_{i+1})$ in a directed cycle, with $z_{t+1}=z_1$.
+If one copy is true then all are true, and either constant assignment
+satisfies the cycle. Each copy occurs once in an original clause
+and at most once with each sign in the cycle. Thus satisfiability
+is preserved, every polarity occurs at most twice, and the clause
+lengths are between one and three. Write $v,c$ for the numbers of
+variables and clauses after this step. We can also start directly
+with any formula satisfying these bounds.
+
+\paragraph{Order of the blocks.}
+Place block origins at $0,2000,4000,\ldots$ on the line.
+From left to right place the polarity blocks (positive immediately
+followed by negative for each variable), the clause blocks, the control
+block, the balancing block, the marker blocks, and the tail blocks
+(Figure~\ref{fig:line}). All coordinates below are offsets from the
+corresponding origin. Every offset lies in $[-270,400]$. Points
+in different blocks are more than 400 apart.
+
+\begin{figure}[!hb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+ cell/.style={align=center,inner sep=1pt,font=\small},
+ ray/.style={draw=ink,line width=.6pt,-{Stealth[length=4.5pt]}},
+ letter/.style={font=\scriptsize,inner sep=1pt}]
+ \foreach \l/\r/\s/\t in {0/3.15/Polarity/{$2v$},3.27/5.58/Clause/{$c$},
+   5.70/7.63/Control/{$1$},7.75/10.12/Balancing/{$1$},
+   10.24/12.51/Marker/{$h$},12.63/14.9/Tail/{$N-K$}}{
+   \path[fill=ink!5,draw=ink!48] (\l,0) rectangle (\r,.95);
+   \node[cell,text=ink] at ({(\l+\r)/2},.48) {\s\\[-1pt]\t};
+ }
+ \draw[ray] (0,-.18)--(14.92,-.18);
+ \node[letter,anchor=west,fill=white] at (.24,-.18) {increasing block origin};
+ \node[anchor=west,text=ink] at (-.1,-.76) {One polarity block};
+ \node[anchor=west,text=ink] at (11.15,-.76) {One clause block};
+ \draw[ink!65] (0,-1.92)--(7.90,-1.92) (9.22,-1.92)--(14.90,-1.92);
+ \foreach \x/\v in {.46/{-270},2.52/{-90},5.12/{90},7.2/{270},9.78/{0},14.38/{180}}{
+  \fill[ink] (\x,-1.92) circle[radius=2.1pt];
+  \node[letter,below] at (\x,-2.06) {$\v$};
+ }
+ \foreach \x/\v in {1.12/{-250},2.99/{-89},3.96/{1},6.63/{250},13.68/{160}}{
+  \draw[fill=white,draw=accent,thick] (\x-.069,-1.989) rectangle (\x+.069,-1.851);
+  \node[letter,above,text=accent] at (\x,-1.80) {$\v$};
+ }
+ \foreach \x/\v in {5.64/91,10.72/{2t}}{
+  \draw[draw=rust,line width=.85pt,fill=white] (\x-.084,-2.004) rectangle (\x+.084,-1.836);
+  \node[letter,below,text=rust] at (\x,-2.06) {$\v$};
+ }
+ \draw[rust,thick,densely dashed] (5.64,-1.81) to[out=48,in=132]
+ node[pos=.5,fill=white,inner sep=2pt,font=\footnotesize]{one occurrence} (10.72,-1.81);
+\end{tikzpicture}
+\caption{Block order and multiplicities (top), with two blocks enlarged
+below. Disks are rows and squares are candidate column sites. The
+dashed arc joins the two alternatives of one column. Site labels give local offsets. Other arrivals at the clause are omitted.
+Spacing is schematic.}\label{fig:line}
+\end{figure}
+
+\paragraph{Polarity and clause blocks.}
+Each variable has one \emph{selector} column, with a site at offset
+$1$ in each of its two blocks. Selecting the positive block means
+true. Each polarity block has two slots, indexed by $\sigma\in\{-1,1\}$.
+A slot contains a logical row at $x=90\sigma$, an auxiliary row at
+$x+180\sigma$, and a fixed guard column at $x+160\sigma$.
+
+Assign the occurrences of that polarity to distinct slots. The column
+of a used slot may stay at $x+1$ or move to offset $2t$ in its clause
+block, where $t\in\{1,2,3\}$ is its position in the clause. An unused
+slot has a fixed column at $x+1$. Each clause has a logical row at
+zero, an auxiliary row at 180 and a fixed guard column at 160.
+Let $L$ be the maximum of all row and column nearest distances within
+the polarity and clause blocks taken together.
+
+\begin{lemma}[Exact value on failure]\label{lem:logic}
+Every realization has $L\le 91$ or $L=160$. A realization with
+$L\le 91$ exists exactly when the formula is satisfiable.
+\end{lemma}
+\begin{proof}
+Every auxiliary row and its guard are 20 apart. Each selector is
+within 91 of both logical rows in its chosen block. A slot column
+is within 1 of its logical row when local, or within 6 of its clause
+row when moved. This accounts for all columns and all auxiliary rows.
+
+A used slot has a neighbor within 91 if its column stays or its
+polarity is selected. Otherwise its own guard is at distance 160,
+the other slot's local site is at distance at least 179, and no
+other column is nearer than the guard. An unused slot always has a
+local neighbor. A clause row has a neighbor within 6 if it receives
+an occurrence, and otherwise its nearest distance is exactly 160.
+This proves the dichotomy.
+
+Given a satisfying assignment, set each selector accordingly and
+send every true occurrence to its clause, leaving false occurrences
+in their slots. All logical rows have neighbors within 91.
+Conversely, if $L\le 91$, every moved occurrence must have its
+polarity selected, and every clause must receive a moved occurrence.
+The selectors therefore satisfy the formula.
+\end{proof}
+
+\paragraph{Control and balance.}
+Give the control block one row at zero and a column at $80+100u$,
+$u\in\{0,1\}$. The numbers of rows and columns so far are
+\[
+ R_0=8v+2c+1,\qquad C_0=9v+c+1,\qquad B=\max\{R_0,C_0\}+1.
+\]
+Indeed, the $4v+c$ logical rows each have an auxiliary row and a
+guard. There are also $v$ selectors and $4v$ slot columns. In the
+balancing block put rows at $i/(B+1)$ for $1\le i\le B-R_0$ and
+fixed columns at $3+j/(B+1)$ for $1\le j\le B-C_0$.
+Both lists are nonempty. Since $2R_0>C_0$ and $2C_0>R_0$,
+\[
+ \frac{i}{B+1}\le\frac{B-R_0}{B+1}<\frac12,\qquad
+ \frac{j}{B+1}\le\frac{B-C_0}{B+1}<\frac12.
+\]
+All nearest distances here are less than 5. Each side now has $B$ points.
+
+\paragraph{Markers and tails.}
+Fix a rational $\alpha=p/q\in(0,1]$ in lowest terms. Choose
+\begin{equation}\label{eq:size}
+ K=p\left\lceil\frac{2B}{p}\right\rceil,\qquad
+ h=K-B,\qquad N=qK/p.
+\end{equation}
+In each of $h$ new marker blocks place a row at 120 and a binary
+column at $12$ or $-12$. The possible distances are 108 (short) and
+132 (long). The first $K$ points on each side constitute the
+\emph{core}. Write $M$ for the maximum of the marker distances.
+Finally, in each of $N-K$ tail blocks place a row at zero and a
+fixed column at 400. Figure~\ref{fig:ladder} shows the resulting levels.
+
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+ leveltext/.style={font=\small\bfseries,inner sep=2pt,fill=white,
+                   text height=1.6ex,text depth=.3ex},
+ lab/.style={font=\footnotesize,inner sep=1pt,text=ink,
+             text height=1.6ex,text depth=.4ex}]
+ \draw[ink,semithick,-{Stealth[length=5pt]}] (0,0)--(14.95,0);
+ \foreach \x/\val/\desc/\tone in
+ {1.0/{\le 91}/{SAT witness}/accent,3.55/108/{short marker}/accent,
+  6.1/132/{long marker}/rust,8.65/160/{UNSAT}/rust,
+  11.2/180/{high control}/ink,14.0/400/{tail}/ink}{
+   \draw[\tone,thick] (\x,-.11)--(\x,.11);
+   \node[leveltext,above,text=\tone] at (\x,.16) {$\val$};
+   \node[lab,below] at (\x,-.18) {\desc};
+ }
+ \draw[white,line width=3.3pt] (12.51,0)--(12.76,0);
+ \draw[ink,semithick] (12.44,-.09)--(12.58,.09)
+                       (12.66,-.09)--(12.8,.09);
+\end{tikzpicture}
+\caption{Distance levels in increasing order, with schematic spacing.
+A satisfiable formula admits $L\le91$. An unsatisfiable one forces
+$L=160$ in every realization. A failed choice for a satisfiable
+formula also gives 160. The low control value is 80.}
+\label{fig:ladder}
+\end{figure}
+
+\begin{lemma}[Geometry and quantiles]\label{lem:quant}
+All candidate sites in the construction are globally distinct.
+Every query in a binary column is informative. If
+$H=\max\{L,80+100u,M\}$, then in every realization
+\begin{equation}\label{eq:transfer}
+ F(\alpha)=G(\alpha)=H,\qquad
+ \Fseven=\Gseven=\alpha H+(1-\alpha)400.
+\end{equation}
+For fixed $\alpha$ the construction has linear size in points and
+polynomial bit complexity.
+\end{lemma}
+\begin{proof}
+The row offsets in a polarity block are $\pm90,\pm270$ and the
+possible column offsets are $1,-89,91,\pm250$. In a clause block
+the rows are at $0,180$ and the possible columns at $2,4,6,160$.
+The assignments of occurrences to slots and clause positions are
+injective. The remaining blocks have distinct sites by construction,
+and the blocks are disjoint.
+
+An uninformative row would be the midpoint of the two column sites.
+A selector midpoint lies in the empty gap between its adjacent
+blocks, at offset 1001 from the first origin. An occurrence midpoint
+is a half-integer, since its local site is odd and its clause site
+even. It precedes the balancing block. In fact every row has integer
+coordinate except for balancing rows, whose fractional parts
+$i/(B+1)$ are strictly between zero and $1/2$.
+The control midpoint is at local offset 130 and each marker midpoint
+at zero, neither occupied by a row in its block. There are no other
+switches.
+
+Each point has a neighbor within its own block at distance at most
+400. Hence the maximum nearest distance in the core is $H\le 180$,
+and the tails contribute only entries equal to 400. Since $K=\alpha N$,
+the nearest ranks are $K$ in each direction and $2K$ in the pooled
+list. These select the respective core maxima, whose combined maximum
+is $H$. For $\alpha<1$ the zero-based Type~7 positions are
+$K-\alpha$ and $2K-\alpha$. Each interpolates the last core entry
+with the first tail entry, assigning weight $\alpha$ to the former.
+Taking a maximum commutes with this common increasing affine map.
+For $\alpha=1$ there is no tail and the last entry alone is used.
+
+Finally $2B\le K<2B+p$. For fixed $p,q$, the point count is linear
+in the formula size and a common denominator $B+1$ gives integer
+numerators of polynomial magnitude. If $q$ varies in binary, this
+explicit padding need not be polynomial in its bit length.
+\end{proof}
+
+\paragraph{The example in \sect{sec:intro}.}
+Use the formulas $x\land\neg x$ and $x\land x$, each with two unit
+clauses. For $v=1$, $c=2$ and $\alpha=19/20$
+we have $R_0=13$, $C_0=12$, $B=14$, $K=38$, $h=24$ and $N=40$.
+The 28 binary columns are one selector, two occurrence columns,
+one control and 24 independent markers. The other 12 columns are fixed. For $x\land\neg x$,
+$L=160$ always, so $H$ is 160 or 180 according to the control bit.
+For $x\land x$, select the positive polarity, send both occurrences
+to their respective clauses, set $u=0$ and make every marker short.
+Now $H=108$. Flipping just the selector uncovers both used slots. Returning just
+one occurrence uncovers its clause. Each change gives 160. Flipping a marker gives 132 and flipping the control gives 180.
+Thus each of the 28 bits is necessary at this one realization.
+By \lem{lem:bits} any one reading per essential column suffices.
+All distinctions persist under the Type~7 map $H\mapsto 19H/20+20$.
+
+\section{Query Budgets on the Line}\label{sec:budgets}
+
+\begin{theorem}[Linear gap]\label{thm:budget}
+Fix a rational $\alpha\in(0,1]$ and any one of the four quantile
+statistics. On the line with $N$ points per side, globally distinct
+sites and one-sided binary uncertainty, it is NP-hard to distinguish
+\[
+ \OPT=D^*=1
+ \qquad\text{from}\qquad
+ \OPT\ge D^*\ge 1+\alpha N/2 .
+\]
+This holds with no mandatory pair and with every query in every binary
+column informative. In this model deciding $\OPT>1$ is NP-complete.
+Unless $\PP=\NP$, no polynomial-time algorithm returns a sufficient
+batch within a factor $o(N)$ of optimum even when $\OPT\ge 1$.
+\end{theorem}
+\begin{proof}
+Use the construction of \sect{sec:encoding}. Its size and informativeness
+follow from \lem{lem:quant}. Every binary column has more than one
+informative row, so \lem{lem:bits} gives an empty mandatory set.
+By~\eqref{eq:transfer} we need only distinguish values of $H$.
+
+If the formula is unsatisfiable, \lem{lem:logic} gives $L=160$ for
+every realization. Consequently $H$ equals 160 when $u=0$ and 180
+when $u=1$. One control query suffices and the empty transcript does
+not determine the output.
+
+If the formula is satisfiable, fix a realization $w_*$ with $L\le 91$,
+low control and all markers short. Its value is $H=108$. Flipping one
+marker gives 132 and flipping the control gives 180. Each of these $h+1$
+variants differs from $w_*$ in a different single column.
+Consider any correct deterministic decision tree and answer according
+to $w_*$. If it stops without reading one of these columns, take the
+variant flipping just that column. Inductively, identical answer
+prefixes force identical next queries or the same decision to stop.
+Every query on this path avoids the flipped column and receives the
+same answer. The two realizations reach the same leaf with different
+correct outputs, a contradiction. Hence
+\[
+ \OPT\ge D^*\ge h+1=K-B+1\ge 1+K/2=1+\alpha N/2 .
+\]
+This path argument also justifies the adaptive cost in
+\sect{sec:intro}. Satisfiability is equivalent to $\OPT>1$.
+By \lem{lem:bits}, two distinct essential columns certify this
+inequality. Give a separate pair of realizations witnessing each
+flip and check them by \lem{lem:exact}.
+
+A polynomial-time $o(N)$-approximation by a sufficient batch would
+cost less than $1+\alpha N/2$ on unsatisfiable instances for large $N$.
+Feasibility excludes that cost in the satisfiable case. Bounded $N$
+bounds the number of literal occurrences, so enumeration handles
+the remaining cases. This would put 3SAT in $\PP$.
+\end{proof}
+
+\begin{remark}[Tightness and amplification]
+Querying one informative entry in every column admitting one takes
+polynomial time and suffices by \lem{lem:bits}. Thus $\OPT\le N$,
+and the $N$-factor guarantee for $\OPT\ge1$ is tight in order
+if $\PP\ne\NP$.
+
+For fixed rational $0<\epsilon<1$, use
+$K=p\lceil B/(\epsilon p)\rceil$ in~\eqref{eq:size}, retaining
+$h=K-B$ and $N=qK/p$. Then $B\le\epsilon K$ gives
+$\OPT\ge D^*\ge1+(1-\epsilon)\alpha N$ in the large case, still
+with linearly many points. For a fixed real $\epsilon$ use a smaller
+positive rational. At $\alpha=1$ the coefficient can approach one.
+\end{remark}
+
+\paragraph{Adaptivity.}
+In the binary model $\OPT\le 2^{D^*}-1$. The union of an optimal
+tree's internal queries simulates it, and level $i$ has at most
+$2^i$ nodes starting at level zero. Logarithmic depth can suffice
+even for linear batch size.
+
+\begin{proposition}[Adaptivity at the pooled median]\label{prop:adaptive}
+For $r=2^s$, $s\ge1$, line instances with fixed rows, distinct sites
+and $n+m=4r-2$ attain $(\OPT,D^*)=(r+1,2)$ with one $r$-site column
+and $(r+s,s+1)$ with only binary columns, under either convention.
+\end{proposition}
+\begin{proof}
+Put $L=4r$ and use local coordinates in blocks spaced $10L$ apart.
+Data block $i$, $0\le i<r$, has row 0 and column $L+(2i+b_i)/(8r)$
+for $b_i\in\{0,1\}$. A selector of size $t$ has rows $1,\ldots,2t-1$
+and column $2j-\tfrac12-L$. Use one selector with $t=r-1$ and
+$j\in\{0,\ldots,t\}$, or one per $t=2^a$, $0\le a<s$, with $j\in\{0,t\}$.
+
+All sites are distinct and within $2L$ of their origins, so nearest
+neighbors are local. Selector row $a$ has distance $L+a-2j+\tfrac12$.
+Thus $2j$ values lie below $L$ (for $j>0$, the first $2j-1$ rows
+and the column minimum). The other selector values exceed $L+\tfrac14$. Data values lie in $[L,L+\tfrac14)$,
+in increasing block order, each twice. Since $\sum t=r-1$, both
+central ranks $2r-1,2r$ read block $r-1-\sum j$.
+
+Every block index occurs, by binary expansion in the second case.
+Changing any selector changes the index, and each data bit matters
+when indexed. A batch must therefore query every column. Each column's sites lie to one side of its first
+local row, so that row identifies the site. A tree can read just the
+selectors and the indexed column. In the first case one query has
+at most $r$ outcomes. In the second, a depth-$s$ binary tree has at
+most $2^s$ leaves. Neither suffices, since all $2r$ outputs occur.
+\end{proof}
+
+\clearpage
+\section{Mandatory Pairs in the Plane}\label{sec:plane}
+
+Corollary~\ref{cor:empty} excludes a mandatory pair in affine general
+position once each side has at least $d+2$ points. In the one-sided
+binary model, \lem{lem:bits} identifies the precise degeneracy needed.
+All unmarked rows must lie on one perpendicular bisector. The plane
+allows arbitrarily many distinct rows there, whereas the line allows
+only one distinct position.
+
+\begin{theorem}[Necessity in higher dimensions]\label{thm:plane}
+For every fixed $d\ge 2$, every fixed rational $\alpha\in(0,1]$ and
+each of the four quantile statistics, deciding whether a designated
+pair is mandatory is NP-complete. This holds for globally distinct
+sites with one-sided binary uncertainty and equal numbers of points
+on the two sides.
+\end{theorem}
+\begin{proof}
+Membership follows from Lemmas~\ref{lem:witness} and~\ref{lem:exact}.
+Embed the construction of \sect{sec:encoding} on the horizontal axis.
+At the origin $X$ of the first marker block replace its row by
+$a_*=(X,120)$ and its two column sites by
+$b_+=(X,12)$ and $b_-=(X,-12)$. Test the entry between that row and
+column. Distances to other blocks still exceed 400 by horizontal
+separation. The two local readings remain 108 and 132, so all nearest
+distances and~\eqref{eq:transfer} are preserved. Sites remain distinct.
+For each unmarked row $(s,0)$ the squared distance to either site is
+$(s-X)^2+12^2$. Only the tested reading changes under reflection
+(Figure~\ref{fig:plane}).
+
+For a satisfiable formula take a realization with $L\le 91$, low
+control and all markers short. Reflecting the designated column
+changes $H$ from 108 to 132 and gives a witness by \lem{lem:witness}.
+For an unsatisfiable formula the output depends only on the control.
+The control row paired with its own column determines that bit and
+is available outside the tested entry. Thus even simultaneous changes
+to other column choices cannot give a witness. This proves hardness
+in the plane. Appending zero coordinates proves it in every higher
+fixed dimension.
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  link/.style={line width=.8pt,draw=accent},
+  tag/.style={inner sep=2pt,fill=white,font=\small}]
+ \draw[ink!75,line width=.7pt] (0,0)--(10.38,0);
+ \draw[ink!55,densely dashed] (7.3,-1.44)--(7.3,2.27);
+ \draw[ink!75] (7.3,.20)--(7.50,.20)--(7.50,0);
+ \foreach \x in {.43,1.26,2.43,3.96,5.20,9.0,9.85}
+   \fill[ink] (\x,0) circle[radius=2.1pt];
+ \node[tag,below] at (2.43,-.12) {$(s,0)$};
+ \draw[link] (2.43,0)--(7.3,.90);
+ \draw[link] (2.43,0)--(7.3,-.90);
+ \foreach \sign in {-1,1}
+   \draw[link] (4.83,{\sign*.445-.092})--(4.90,{\sign*.445+.092});
+ \node[anchor=west,text=ink] at (0,1.60) {Unmarked rows on the bisector};
+ \draw[ink!65,-{Stealth[length=4pt]}] (1.26,1.30)--(1.26,.16);
+ \fill[ink] (7.3,2.24) circle[radius=2.5pt];
+ \node[right=3pt] at (7.3,2.24) {$a_*=(X,120)$};
+ \foreach \y/\sym/\v in {.90/+/12,-.90/-/{-12}}{
+   \draw[draw=rust,fill=white,line width=.9pt] (7.215,\y-.085) rectangle (7.385,\y+.085);
+   \node[right=3pt,text=rust] at (7.3,\y) {$b_{\sym}=(X,\v)$};
+ }
+ \draw[ink!30] (10.7,-1.25)--(10.7,2.20);
+ \node[anchor=west,text=ink,font=\small\bfseries] at (11.04,1.73) {Marked row};
+ \node[anchor=west] at (11.04,.81) {$\|a_*-b_+\|=108$};
+ \node[anchor=west] at (11.04,-.10) {$\|a_*-b_-\|=132$};
+ \node[anchor=west,text=accent,font=\footnotesize] at (0,-1.08)
+ {Equal distances from each unmarked row};
+\end{tikzpicture}
+\caption{Reflection of the first marker column across the horizontal
+axis. The marked row lies off the bisector. The two sites are alternatives
+for the same column, and only one distance distinguishes them. Vertical
+spacing is schematic.}\label{fig:plane}
+\end{figure}
+
+\begin{corollary}[Bounded displacement]\label{cor:bound}
+Theorem~\ref{thm:plane} still holds if the two sites of every binary
+column are at distance at most $2\delta$ for any prescribed rational
+$0<\delta\le 12$. The tested distances can be $132-2\delta$ and $132$.
+\end{corollary}
+\begin{proof}
+Return to the first $B$ points per side in the line construction,
+fixing the control at 80. Over all their candidate coordinates $u$,
+choose the smallest integer $D\ge 2$ with
+$D>2(1+\max|u|)\max\{1,1/\delta\}$. Send each row coordinate $u$
+to $(u/D,0)$ and each column coordinate $u$ to $(u/D,H_0)$, where
+$H_0=132-50/D^2$. Horizontal coordinates have absolute value less
+than 1 and total span less than $2\delta$. A cross-distance $s$
+within this part is transformed by the strictly increasing function
+$\phi(s)=\sqrt{H_0^2+s^2/D^2}$. In particular,
+\[
+ \phi(s)^2-132^2=\frac{s^2-13200+2500/D^2}{D^2},
+ \qquad \phi(91)<132<\phi(160).
+\]
+The order of all distances in this part is preserved.
+
+At $X=2000$ place a row at $(X,132-\delta)$ and the designated column
+at $(X,\delta)$ or $(X,-\delta)$. Use the next $h-1$ block origins
+for fixed pairs at distance 80 and then the $N-K$ tail origins for
+fixed pairs at distance 400, all on the axis with spacing 2000
+between origins. All sites are distinct. All unmarked rows lie on
+the axis, so the two alternatives agree outside the tested entry.
+The compressed part has nearest distances below 400, and the blocks
+are separated from it and each other by more than 400.
+
+If the formula is unsatisfiable, the maximum nearest distance in the
+compressed part is always $\phi(160)>132$ by \lem{lem:logic}.
+The core maximum is therefore constant. If it is satisfiable, choose a
+realization with compressed maximum at most $\phi(91)<132$.
+The short alternative then gives a core maximum strictly below 132,
+and the long one gives exactly 132. The short reading itself need
+not equal the core maximum. The tail argument of \lem{lem:quant}
+preserves this strict distinction. The integer $D$ and the resulting
+rational coordinates have polynomial bit length, even for binary
+rational $\delta$. Higher dimensions again follow by embedding.
+\end{proof}
+
+Compression can shrink the separation between output values, so
+the corollary concerns exact readings.
+
+\paragraph{Global budgets without the bisector.}
+The preceding reflection needs a hyperplane containing all unmarked rows.
+The reduction for query budgets can avoid every such degeneracy.
+
+\begin{proposition}[Budgets in general position]\label{prop:gp}
+For every fixed $d\ge2$ the gap and batch inapproximability of
+\thm{thm:budget} hold in affine general position on each side, even
+with globally distinct sites and no mandatory pair.
+\end{proposition}
+\begin{proof}
+Embed the line construction on the first axis. Translate each logical
+row and its own guard together. Translate every other candidate site
+separately. We will use vectors of norm less than
+$\eta=1/(16(B+1))$. All initial sites are distinct multiples of
+$1/(B+1)$ along the axis. Distances change by less than $2\eta$,
+so distinct sites stay distinct. Unequal readings differ initially by at least
+$1/(B+1)>4\eta$ and therefore stay unequal.
+In particular every row still reads every binary column.
+
+Process the groups in any order. For each proposed site $z'$ and
+each set $S$ of one to $d$ earlier sites on its side, test affine
+independence of $S\cup\{z'\}$ by checking that the vectors $x-z'$,
+$x\in S$, have rank $|S|$ over $\Q$. By induction $S$ is affinely
+independent. A failed test puts $z'$ in the affine hull of $S$, hence
+in a fixed hyperplane containing that hull. Along the translated curve
+\[
+ z'=z+\frac{\eta}{2d}(\tau,\tau^2,\ldots,\tau^d),\qquad 0<\tau<1,
+\]
+for the original site $z$, the hyperplane equation gives a nonzero
+polynomial of degree at most $d$, excluding at most $d$ values of $\tau$.
+Each group contains at most one site per side. With $P$ candidate
+sites in total, try $\tau=i/(T+1)$ for $1\le i\le T$, where
+$T=1+2d\sum_{j=1}^d\binom Pj$. A common choice exists, with
+displacement norm at most $\sqrt d\,\eta/(2d)<\eta$.
+For fixed $d$ the tests take polynomial time and use rationals of
+polynomial bit length. This maintains affine independence of every
+set of at most $d+1$ sites on either side.
+
+An uncovered logical row still has its guard at exactly 160. All
+other columns were strictly farther away, and all covered rows,
+auxiliary rows and logical columns retain distances below 92.
+Hence every failed cover still gives $L=160$. Each marker or control
+reading changes by less than one, preserving the strict gaps between
+these levels. Each tail pair remains isolated and fixed, so the first
+tail value, if present, is the same constant in both directions.
+The proof of~\eqref{eq:transfer} therefore applies with this constant
+in place of 400. On an unsatisfiable instance only the control matters.
+On a satisfying cover with low control and all markers short, changing
+any marker or the control strictly increases the output. The same
+path argument and the unchanged sizes give the claimed gap. No pair
+is mandatory by \lem{lem:bits}. For $N\ge d+2$ this also follows
+from Corollary~\ref{cor:empty}.
+\end{proof}
+
+\section{Discussion and Open Problems}\label{sec:discussion}
+
+\begin{proposition}[Query budgets]\label{prop:decision}
+For each of the four statistics and each fixed rational $\alpha\in(0,1]$,
+deciding $\OPT\le k$ is coNP-complete in the one-sided binary model
+on the line. For arbitrary lists, deciding $\OPT\le k$ is in
+$\Sigma_2^p$ and deciding $D^*\le k$ is in $\mathrm{PSPACE}$.
+\end{proposition}
+\begin{proof}
+By \lem{lem:bits}, $\OPT>k$ in the binary model exactly when at
+least $k+1$ columns are essential. A separate single-flip witness
+for each of $k+1$ distinct columns suffices by \lem{lem:exact}.
+For $k=1$ the complement is NP-complete by \thm{thm:budget}.
+
+For arbitrary lists, guess a mask of at most $k$ of the $nm$ pairs.
+For every two realizations agreeing on the mask, require equal outputs.
+The mask and list indices have polynomial length, and \lem{lem:exact}
+gives a polynomial-time predicate.
+
+For $D^*$ cap $k$ at $nm$. Stop if all completions of the transcript
+give the same output. Otherwise a remaining budget $b$ suffices
+exactly when $b>0$ and some query leaves a sufficient budget $b-1$
+for every feasible answer. Enumerate list choices to test
+feasibility and constancy by \lem{lem:exact}. Depth-first search
+stores polynomially many bits at each of at most $nm$ query levels.
+\end{proof}
+
+\paragraph{General position.}
+Independent perturbations can split the common failure value
+$L=160$ in \lem{lem:logic}. Proposition~\ref{prop:gp} preserves
+that tie by moving each guard with its row. Both budgets remain
+hard to compute in affine general position. On positive-cost inputs the amplified gap
+also excludes polynomial-time upper estimates of $D^*$ within
+$cN$ for fixed $0<c<\alpha$, unless $\PP=\NP$. Indeed, choose
+$\epsilon$ with $c<(1-\epsilon)\alpha$. An estimate between $D^*$
+and $cND^*$ would separate the two cases for all sufficiently large
+$N$. For $\alpha<1$, what leading constant is attainable for either
+cost? What if all candidate cross-distances must also be distinct?
+
+\paragraph{Fewer cuts on the line.}
+The decision procedure for Type~7 enumerates certificates for several
+order statistics simultaneously. Can one exploit the fact that only
+one row minimum and one column minimum can change to avoid enumerating
+all choices of cuts? A faster algorithm must still couple the site
+choices used to test different ranks.
+
+\paragraph{Decision bounds.}
+Is the $\Sigma_2^p$ bound for $\OPT\le k$ tight under two-sided
+uncertainty? What if the rows are fixed and the column lists have
+arbitrary size? Is the space bound for $D^*\le k$ tight?
+
+\paragraph{Input quantiles.}
+Allowing $\alpha=p/q$ as binary input already includes each fixed
+positive rational as a special case. In particular the planar decision
+problem remains NP-complete by \thm{thm:plane} and \lem{lem:exact}.
+The padding in~\eqref{eq:size} can require at least $q$ points per
+side. The remaining issue is the dependence on the ranks when
+$\alpha$ is constrained to decrease with the input size. For
+$0\le\alpha\le1/(n+m)$ all nearest ranks are one. Beyond this range,
+what bounds hold for prescribed sublinear ranks, or for Type~7 when
+the second order statistic has a small positive weight?
+
+\section*{Use of Generative AI}
+The author used OpenAI Codex to develop and check constructions and
+proofs, write verification scripts, and prepare and revise the manuscript.
+Google Gemini provided feedback on the exposition.
+
+\appendix
+\section{Computational Sanity Checks}\label{sec:checks}
+
+For small line instances we grouped realizations by all readings
+outside the tested pair and compared output variation within each
+group with the count algorithm. The checks included 5,126 inputs,
+39,593 rank tests and 1,162 interpolation tests. We also checked
+comparisons of sums of radicals against exact rational cases.
+
+Truth-table checks covered 368 constructions across 14 rational
+quantiles. With fewer markers, exhaustive decision-tree calculations
+covered 48 auxiliary instances with 6,336 realizations. Separate
+bounded-displacement tests covered 50,560 realizations of 80 instances
+in dimensions two and three. We also compared the zero-quantile criterion with exact
+minimax trees, enumerated monotone states for up to six cuts, and
+checked both median constructions for $r=2,4,8$. We tested the
+paired translations in dimensions two and three. These finite
+checks search for counterexamples independently of the proofs.
+
+The verification scripts accompany this manuscript as ancillary files.
+\bibliographystyle{plainurl}
+\begingroup
+\raggedright
+\interlinepenalty=10000
+\bibliography{references}
+\endgroup
+\end{document}

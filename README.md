@@ -6,6 +6,8 @@
 
 [Results](reports/results.md) · [Method and limits](docs/method.md) · [Prior work](docs/prior.md) · [Reproduction protocol](docs/protocol.md)
 
+**Theory preprint** · [Mandatory Pairs and Minimum Query Sets for Quantiles of Nearest-Neighbor Distances](papers/mandatory-pairs/) · [PDF](papers/mandatory-pairs/main.pdf) · [Verification scripts](papers/mandatory-pairs/anc/)
+
 On the recorded Windows CPU run, the new eight-slot kernel for top-5 was faster than the previous eight-slot implementation on **9 of 9** time-ordered workloads, with a **1.29×** geometric mean speedup. Caching all scores was faster on the three largest replacement batches. The policy and kernel have separate comparisons. The best fixed method in each family slightly beat automatic selection on average.
 
 ## Installation

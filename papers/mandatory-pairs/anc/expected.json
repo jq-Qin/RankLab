@@ -1,0 +1,1021 @@
+{
+  "line": {
+    "grids": 5126,
+    "single_row": 1670,
+    "single_column": 1662,
+    "one_by_one": 71,
+    "interior": 1723,
+    "rank_tests": 39593,
+    "positive_F": 5771,
+    "positive_G": 4504,
+    "linear_metrics": 1162,
+    "large_support_linear": 264,
+    "reference_tests": 5126
+  },
+  "comparisons": {
+    "comparison": {
+      "exact_rational": 12005,
+      "ties": 757,
+      "decimal_sanity": 2000
+    },
+    "collapse": {
+      "worlds": 15625,
+      "ambiguity_pairs": 4504,
+      "opposite_without_common": 160
+    },
+    "linear": {
+      "metrics": 72,
+      "positive": 36
+    }
+  },
+  "geometry": {
+    "counts": {
+      "syntax": 141,
+      "models": 368,
+      "yes": 184,
+      "logical_worlds": 16884760,
+      "full_matrix_probes": 1460,
+      "max_side": 560,
+      "dense_logic_worlds": 107544,
+      "sweep": [
+        "1/20",
+        "1/10",
+        "1/4",
+        "1/3",
+        "2/5",
+        "1/2",
+        "3/5",
+        "2/3",
+        "3/4",
+        "4/5",
+        "9/10",
+        "19/20",
+        "99/100",
+        "1"
+      ],
+      "auxiliary_models": 48,
+      "auxiliary_all_worlds": 6336
+    },
+    "auxiliary": [
+      {
+        "alpha": "1",
+        "dim": 1,
+        "markers": 1,
+        "form": [
+          [
+            1
+          ]
+        ],
+        "words": 16,
+        "batch": 4,
+        "adaptive": 4,
+        "pair": false,
+        "sat": true
+      },
+      {
+        "alpha": "1",
+        "dim": 1,
+        "markers": 2,
+        "form": [
+          [
+            1
+          ]
+        ],
+        "words": 32,
+        "batch": 5,
+        "adaptive": 5,
+        "pair": false,
+        "sat": true
+      },
+      {
+        "alpha": "1",
+        "dim": 1,
+        "markers": 3,
+        "form": [
+          [
+            1
+          ]
+        ],
+        "words": 64,
+        "batch": 6,
+        "adaptive": 6,
+        "pair": false,
+        "sat": true
+      },
+      {
+        "alpha": "1",
+        "dim": 2,
+        "markers": 1,
+        "form": [
+          [
+            1
+          ]
+        ],
+        "words": 16,
+        "batch": 4,
+        "adaptive": 4,
+        "pair": true,
+        "sat": true
+      },
+      {
+        "alpha": "1",
+        "dim": 2,
+        "markers": 2,
+        "form": [
+          [
+            1
+          ]
+        ],
+        "words": 32,
+        "batch": 5,
+        "adaptive": 5,
+        "pair": true,
+        "sat": true
+      },
+      {
+        "alpha": "1",
+        "dim": 2,
+        "markers": 3,
+        "form": [
+          [
+            1
+          ]
+        ],
+        "words": 64,
+        "batch": 6,
+        "adaptive": 6,
+        "pair": true,
+        "sat": true
+      },
+      {
+        "alpha": "1/2",
+        "dim": 1,
+        "markers": 1,
+        "form": [
+          [
+            1
+          ]
+        ],
+        "words": 16,
+        "batch": 4,
+        "adaptive": 4,
+        "pair": false,
+        "sat": true
+      },
+      {
+        "alpha": "1/2",
+        "dim": 1,
+        "markers": 2,
+        "form": [
+          [
+            1
+          ]
+        ],
+        "words": 32,
+        "batch": 5,
+        "adaptive": 5,
+        "pair": false,
+        "sat": true
+      },
+      {
+        "alpha": "1/2",
+        "dim": 1,
+        "markers": 3,
+        "form": [
+          [
+            1
+          ]
+        ],
+        "words": 64,
+        "batch": 6,
+        "adaptive": 6,
+        "pair": false,
+        "sat": true
+      },
+      {
+        "alpha": "1/2",
+        "dim": 2,
+        "markers": 1,
+        "form": [
+          [
+            1
+          ]
+        ],
+        "words": 16,
+        "batch": 4,
+        "adaptive": 4,
+        "pair": true,
+        "sat": true
+      },
+      {
+        "alpha": "1/2",
+        "dim": 2,
+        "markers": 2,
+        "form": [
+          [
+            1
+          ]
+        ],
+        "words": 32,
+        "batch": 5,
+        "adaptive": 5,
+        "pair": true,
+        "sat": true
+      },
+      {
+        "alpha": "1/2",
+        "dim": 2,
+        "markers": 3,
+        "form": [
+          [
+            1
+          ]
+        ],
+        "words": 64,
+        "batch": 6,
+        "adaptive": 6,
+        "pair": true,
+        "sat": true
+      },
+      {
+        "alpha": "2/3",
+        "dim": 1,
+        "markers": 2,
+        "form": [
+          [
+            1
+          ]
+        ],
+        "words": 32,
+        "batch": 5,
+        "adaptive": 5,
+        "pair": false,
+        "sat": true
+      },
+      {
+        "alpha": "2/3",
+        "dim": 2,
+        "markers": 2,
+        "form": [
+          [
+            1
+          ]
+        ],
+        "words": 32,
+        "batch": 5,
+        "adaptive": 5,
+        "pair": true,
+        "sat": true
+      },
+      {
+        "alpha": "3/4",
+        "dim": 1,
+        "markers": 3,
+        "form": [
+          [
+            1
+          ]
+        ],
+        "words": 64,
+        "batch": 6,
+        "adaptive": 6,
+        "pair": false,
+        "sat": true
+      },
+      {
+        "alpha": "3/4",
+        "dim": 2,
+        "markers": 3,
+        "form": [
+          [
+            1
+          ]
+        ],
+        "words": 64,
+        "batch": 6,
+        "adaptive": 6,
+        "pair": true,
+        "sat": true
+      },
+      {
+        "alpha": "1",
+        "dim": 1,
+        "markers": 1,
+        "form": [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 32,
+        "batch": 1,
+        "adaptive": 1,
+        "pair": false,
+        "sat": false
+      },
+      {
+        "alpha": "1",
+        "dim": 1,
+        "markers": 2,
+        "form": [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 64,
+        "batch": 1,
+        "adaptive": 1,
+        "pair": false,
+        "sat": false
+      },
+      {
+        "alpha": "1",
+        "dim": 1,
+        "markers": 3,
+        "form": [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 128,
+        "batch": 1,
+        "adaptive": 1,
+        "pair": false,
+        "sat": false
+      },
+      {
+        "alpha": "1",
+        "dim": 2,
+        "markers": 1,
+        "form": [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 32,
+        "batch": 1,
+        "adaptive": 1,
+        "pair": false,
+        "sat": false
+      },
+      {
+        "alpha": "1",
+        "dim": 2,
+        "markers": 2,
+        "form": [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 64,
+        "batch": 1,
+        "adaptive": 1,
+        "pair": false,
+        "sat": false
+      },
+      {
+        "alpha": "1",
+        "dim": 2,
+        "markers": 3,
+        "form": [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 128,
+        "batch": 1,
+        "adaptive": 1,
+        "pair": false,
+        "sat": false
+      },
+      {
+        "alpha": "1/2",
+        "dim": 1,
+        "markers": 1,
+        "form": [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 32,
+        "batch": 1,
+        "adaptive": 1,
+        "pair": false,
+        "sat": false
+      },
+      {
+        "alpha": "1/2",
+        "dim": 1,
+        "markers": 2,
+        "form": [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 64,
+        "batch": 1,
+        "adaptive": 1,
+        "pair": false,
+        "sat": false
+      },
+      {
+        "alpha": "1/2",
+        "dim": 1,
+        "markers": 3,
+        "form": [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 128,
+        "batch": 1,
+        "adaptive": 1,
+        "pair": false,
+        "sat": false
+      },
+      {
+        "alpha": "1/2",
+        "dim": 2,
+        "markers": 1,
+        "form": [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 32,
+        "batch": 1,
+        "adaptive": 1,
+        "pair": false,
+        "sat": false
+      },
+      {
+        "alpha": "1/2",
+        "dim": 2,
+        "markers": 2,
+        "form": [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 64,
+        "batch": 1,
+        "adaptive": 1,
+        "pair": false,
+        "sat": false
+      },
+      {
+        "alpha": "1/2",
+        "dim": 2,
+        "markers": 3,
+        "form": [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 128,
+        "batch": 1,
+        "adaptive": 1,
+        "pair": false,
+        "sat": false
+      },
+      {
+        "alpha": "2/3",
+        "dim": 1,
+        "markers": 2,
+        "form": [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 64,
+        "batch": 1,
+        "adaptive": 1,
+        "pair": false,
+        "sat": false
+      },
+      {
+        "alpha": "2/3",
+        "dim": 2,
+        "markers": 2,
+        "form": [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 64,
+        "batch": 1,
+        "adaptive": 1,
+        "pair": false,
+        "sat": false
+      },
+      {
+        "alpha": "3/4",
+        "dim": 1,
+        "markers": 1,
+        "form": [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 32,
+        "batch": 1,
+        "adaptive": 1,
+        "pair": false,
+        "sat": false
+      },
+      {
+        "alpha": "3/4",
+        "dim": 2,
+        "markers": 1,
+        "form": [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 32,
+        "batch": 1,
+        "adaptive": 1,
+        "pair": false,
+        "sat": false
+      },
+      {
+        "alpha": "1",
+        "dim": 1,
+        "markers": 1,
+        "form": [
+          [
+            1,
+            2
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 128,
+        "batch": 7,
+        "adaptive": 7,
+        "pair": false,
+        "sat": true
+      },
+      {
+        "alpha": "1",
+        "dim": 1,
+        "markers": 2,
+        "form": [
+          [
+            1,
+            2
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 256,
+        "batch": 8,
+        "adaptive": 8,
+        "pair": false,
+        "sat": true
+      },
+      {
+        "alpha": "1",
+        "dim": 1,
+        "markers": 3,
+        "form": [
+          [
+            1,
+            2
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 512,
+        "batch": 9,
+        "adaptive": 9,
+        "pair": false,
+        "sat": true
+      },
+      {
+        "alpha": "1",
+        "dim": 2,
+        "markers": 1,
+        "form": [
+          [
+            1,
+            2
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 128,
+        "batch": 7,
+        "adaptive": 7,
+        "pair": true,
+        "sat": true
+      },
+      {
+        "alpha": "1",
+        "dim": 2,
+        "markers": 2,
+        "form": [
+          [
+            1,
+            2
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 256,
+        "batch": 8,
+        "adaptive": 8,
+        "pair": true,
+        "sat": true
+      },
+      {
+        "alpha": "1",
+        "dim": 2,
+        "markers": 3,
+        "form": [
+          [
+            1,
+            2
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 512,
+        "batch": 9,
+        "adaptive": 9,
+        "pair": true,
+        "sat": true
+      },
+      {
+        "alpha": "1/2",
+        "dim": 1,
+        "markers": 1,
+        "form": [
+          [
+            1,
+            2
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 128,
+        "batch": 7,
+        "adaptive": 7,
+        "pair": false,
+        "sat": true
+      },
+      {
+        "alpha": "1/2",
+        "dim": 1,
+        "markers": 2,
+        "form": [
+          [
+            1,
+            2
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 256,
+        "batch": 8,
+        "adaptive": 8,
+        "pair": false,
+        "sat": true
+      },
+      {
+        "alpha": "1/2",
+        "dim": 1,
+        "markers": 3,
+        "form": [
+          [
+            1,
+            2
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 512,
+        "batch": 9,
+        "adaptive": 9,
+        "pair": false,
+        "sat": true
+      },
+      {
+        "alpha": "1/2",
+        "dim": 2,
+        "markers": 1,
+        "form": [
+          [
+            1,
+            2
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 128,
+        "batch": 7,
+        "adaptive": 7,
+        "pair": true,
+        "sat": true
+      },
+      {
+        "alpha": "1/2",
+        "dim": 2,
+        "markers": 2,
+        "form": [
+          [
+            1,
+            2
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 256,
+        "batch": 8,
+        "adaptive": 8,
+        "pair": true,
+        "sat": true
+      },
+      {
+        "alpha": "1/2",
+        "dim": 2,
+        "markers": 3,
+        "form": [
+          [
+            1,
+            2
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 512,
+        "batch": 9,
+        "adaptive": 9,
+        "pair": true,
+        "sat": true
+      },
+      {
+        "alpha": "2/3",
+        "dim": 1,
+        "markers": 2,
+        "form": [
+          [
+            1,
+            2
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 256,
+        "batch": 8,
+        "adaptive": 8,
+        "pair": false,
+        "sat": true
+      },
+      {
+        "alpha": "2/3",
+        "dim": 2,
+        "markers": 2,
+        "form": [
+          [
+            1,
+            2
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 256,
+        "batch": 8,
+        "adaptive": 8,
+        "pair": true,
+        "sat": true
+      },
+      {
+        "alpha": "3/4",
+        "dim": 1,
+        "markers": 2,
+        "form": [
+          [
+            1,
+            2
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 256,
+        "batch": 8,
+        "adaptive": 8,
+        "pair": false,
+        "sat": true
+      },
+      {
+        "alpha": "3/4",
+        "dim": 2,
+        "markers": 2,
+        "form": [
+          [
+            1,
+            2
+          ],
+          [
+            -1
+          ]
+        ],
+        "words": 256,
+        "batch": 8,
+        "adaptive": 8,
+        "pair": true,
+        "sat": true
+      }
+    ]
+  },
+  "displacement": {
+    "models": 80,
+    "worlds": 50560,
+    "dimensions": [
+      2,
+      3
+    ],
+    "delta": [
+      "12",
+      "1/100"
+    ]
+  },
+  "examples": {
+    "examples": [
+      {
+        "satisfiable": false,
+        "one_flip_changes": 1,
+        "base": [
+          "160",
+          "172"
+        ],
+        "logic_control_marker_cases": 416
+      },
+      {
+        "satisfiable": true,
+        "one_flip_changes": 28,
+        "base": [
+          "108",
+          "613/5"
+        ],
+        "logic_control_marker_cases": 416
+      }
+    ],
+    "padding": {
+      "rational_quantiles": 200,
+      "epsilon_values": 6,
+      "size_cases": 96000
+    }
+  },
+  "zero": {
+    "grids": 4356,
+    "positive": 1307
+  },
+  "quantiles": {
+    "zero": {
+      "instances": 11970,
+      "threshold_equalities": 5256,
+      "invisible_columns": 936,
+      "irrational_minimum_cases": 4496
+    },
+    "sorted_cuts": {
+      "cuts": 6,
+      "prefix_limit": 4,
+      "transitions": 444894,
+      "summed_layer_sizes": 30620
+    },
+    "median": [
+      {
+        "r": 2,
+        "binary": false,
+        "worlds": 8,
+        "OPT": 3,
+        "D_star": 2
+      },
+      {
+        "r": 4,
+        "binary": false,
+        "worlds": 64,
+        "OPT": 5,
+        "D_star": 2
+      },
+      {
+        "r": 8,
+        "binary": false,
+        "worlds": 2048,
+        "OPT": 9,
+        "D_star": 2
+      },
+      {
+        "r": 2,
+        "binary": true,
+        "worlds": 8,
+        "OPT": 3,
+        "D_star": 2
+      },
+      {
+        "r": 4,
+        "binary": true,
+        "worlds": 64,
+        "OPT": 6,
+        "D_star": 3
+      },
+      {
+        "r": 8,
+        "binary": true,
+        "worlds": 2048,
+        "OPT": 11,
+        "D_star": 4
+      }
+    ],
+    "affine": [
+      {
+        "dimension": 2,
+        "satisfiable": false,
+        "assignments": 416,
+        "max_grid_index": 34
+      },
+      {
+        "dimension": 2,
+        "satisfiable": true,
+        "assignments": 416,
+        "max_grid_index": 34
+      },
+      {
+        "dimension": 3,
+        "satisfiable": false,
+        "assignments": 416,
+        "max_grid_index": 67
+      },
+      {
+        "dimension": 3,
+        "satisfiable": true,
+        "assignments": 416,
+        "max_grid_index": 67
+      }
+    ]
+  }
+}
