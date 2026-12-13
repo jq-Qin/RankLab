@@ -1,6 +1,6 @@
 # RankLab
 
-[Releases](https://github.com/jq-Qin/RankLab/releases) · [中文报告](reports/results.zh.md)
+[![Native kernel tests](https://github.com/jq-Qin/RankLab/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/jq-Qin/RankLab/actions/workflows/test.yml) · [Releases](https://github.com/jq-Qin/RankLab/releases) · [中文报告](reports/results.zh.md)
 
 **A CPU research preview for repeated top-k search, Lloyd assignment and nested distance ranks.** Fixed queries and a changing candidate bank share a C++17 update kernel with NumPy bindings. The kernel uses a per-query bound to decide which newly scored candidates need direct float64 evaluation. A planner can choose between full scans, cached dot products and compact state.
 
@@ -10,7 +10,7 @@ On the recorded Windows CPU run, the new eight-slot kernel for top-5 was faster 
 
 ## Installation
 
-Use a 64-bit x86 CPU with AVX2, Python 3.10 or newer and a C++17 compiler. On Windows install Visual Studio C++ Build Tools. Local validation used Windows x64 and Python 3.13.5. From a source checkout run
+Use a 64-bit x86 CPU with AVX2, Python 3.10 or newer and a C++17 compiler. On Windows install Visual Studio C++ Build Tools. Local validation used Windows x64 and Python 3.13.5. The [CI workflow](.github/workflows/test.yml) targets Windows and Linux with Python 3.11 and 3.13. From a source checkout run
 
 ```sh
 python -m pip install ".[test]"
